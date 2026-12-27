@@ -8,7 +8,7 @@
 /* أندرويد: بعض المتصفحات الداخلية (واتساب/تيليجرام...) تمنع localStorage وتكسر الصفحة كلها */
 (function(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){window.__oxaVolatileStorage=true;var m={};var st={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(_){}}})();
 /* قبل ما يجهز الاتصال: أي زر ما تعرّفت دالته بعد يعطي رسالة بدل ما يسكت */
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[onclick]');if(!b)return;var m=/^\s*([A-Za-z_$][\w$]*)\s*\(/.exec(b.getAttribute('onclick')||'');if(m&&typeof window[m[1]]!=='function'){e.stopImmediatePropagation();e.preventDefault();var t=document.getElementById('toast');if(t){t.textContent='⏳ جاري الاتصال بالسيرفر... جرّب بعد ثواني';t.classList.add('on');clearTimeout(window.__gt);window.__gt=setTimeout(function(){t.classList.remove('on')},2200)}}},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[onclick]');if(!b)return;var m=/^\s*([A-Za-z_$][\w$]*)\s*\(/.exec(b.getAttribute('onclick')||'');if(m&&m[1]!=='import'&&typeof window[m[1]]!=='function'){e.stopImmediatePropagation();e.preventDefault();var t=document.getElementById('toast');if(t){t.textContent='⏳ جاري الاتصال بالسيرفر... جرّب بعد ثواني';t.classList.add('on');clearTimeout(window.__gt);window.__gt=setTimeout(function(){t.classList.remove('on')},2200)}}},true);
 </script>
 <script>
 /* أداء: لا تشغّل المؤقتات والحركات والتبويب مخفي، ووضع خفيف للأجهزة الضعيفة */
@@ -3780,7 +3780,7 @@ return{open,close,state,peer,start,roundOf,COL,hero,pose,frame,get on(){return !
 window.dfMapsLoad=()=>window.DFMAPS?Promise.resolve(window.DFMAPS):window.dfMP||(window.dfMP=new Promise((ok,no)=>{const x=document.createElement('script');x.src='dfmaps.js?v=b7dcb608';x.onload=()=>window.DFMAPS?ok(window.DFMAPS):no(Error('dfmaps'));x.onerror=()=>no(Error('dfmaps'));document.head.append(x)}).catch(e=>{window.dfMP=null;throw e}));
 </script>
 <style>/* سحبة لتحت ما بتعمل ريفريش وبتطلّعك من اللعبة أو الغرفة */html,body{overscroll-behavior-y:none}</style><script id="m3-load">/* معلّم: ملفه لحاله (m3allem.js) وما بينزل إلا لما حدا يفتح اللعبة */
-window.m3Load=()=>window.M3?Promise.resolve(window.M3):window.m3P||(window.m3P=new Promise((ok,no)=>{const x=document.createElement('script');x.src='m3allem.js?v=c2c0f0ce';x.onload=()=>window.M3?ok(window.M3):no(Error('m3'));x.onerror=()=>no(Error('m3'));document.head.append(x)}).catch(e=>{window.m3P=null;throw e}));
+window.m3Load=()=>window.M3?Promise.resolve(window.M3):window.m3P||(window.m3P=new Promise((ok,no)=>{const x=document.createElement('script');x.src='m3allem.js?v=jordan20261227';x.onload=()=>window.M3?ok(window.M3):no(Error('m3'));x.onerror=()=>no(Error('m3'));document.head.append(x)}).catch(e=>{window.m3P=null;throw e}));
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
