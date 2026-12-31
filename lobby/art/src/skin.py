@@ -664,6 +664,8 @@ def crystal():
         for i in range(4):sh((h[0]+(i-1.5)*.13,h[1]-.12,h[2]+.08),((i-1.5)*.3+k*.3,-.6,.9),.075,.36,c1 if i%2 else c2)
     for i in range(6):q=i*1.7;sh((1.4*cos(q),-.1+.4*sin(q),.4+.5*i),(R.uniform(-1,1),0,1),.05,.2,c1 if i%2 else c2)
 FN=[robo,chef,captain,detect,shemagh,ninja,pirate,astro,cyber,cactus,knight,genie,mummy,octo,wolf,falcon,dragon,petra,galaxy,fire,winter,penguin,snowman,skier,yeti,frost,wking,joker,golden,wizard,hero,thobe,explorer,queen,samurai,crystal]
+import os
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'skin2.py'),encoding='utf8').read());FN+=FN2
 k=int(name)
 if k<16:base(k)
 else:FN[k-16]()
@@ -672,6 +674,14 @@ for o in list(C.objects):
     if o is not em and o.parent is None:o.parent=em
 em.rotation_euler=(0,0,.2)
 d=bpy.data.cameras.new('c');d.lens=117;d.shift_x={'27':.075,'41':.05}.get(name,0);cam=bpy.data.objects.new('c',d);C.objects.link(cam);cam.location=(0,-15.5,2.5);aim(cam,(0,0,1.9));S.camera=cam
+if k>51:
+    # ضبط تلقائي: ولا إشي بيطلع برّا الصورة، والرجلين دايماً بنفس المكان
+    from bpy_extras.object_utils import world_to_camera_view as wv_;S.render.resolution_x=100;S.render.resolution_y=132;bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();P=[]
+    for o in C.objects:
+        if o.type in('MESH','CURVE','FONT'):
+            e=o.evaluated_get(dg);h=e.to_mesh();n=max(1,len(h.vertices)//150);P+=[wv_(S,cam,e.matrix_world@v.co) for v in list(h.vertices)[::n]];e.to_mesh_clear()
+    a,b=min(q.x for q in P),max(q.x for q in P);t_=max(q.y for q in P);z_=min(1,.965/(b-a),.885/(t_-.075));d.lens*=z_;q=(a+b)/2;a,b=.5+(a-.5)*z_,.5+(b-.5)*z_
+    d.shift_x=(max(0,b-.985) or min(0,a-.015))/1.32;d.shift_y=(.075-.5)*z_+.5-.075
 W=bpy.data.worlds.new('w');S.world=W
 try:W.use_nodes=True
 except Exception:pass

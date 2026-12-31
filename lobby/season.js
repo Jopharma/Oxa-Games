@@ -11,10 +11,10 @@ const PASS=(()=>{const F={},V={},ff=[0,1,2,3,4],vf=[[1,4],[7,10],[13,16],[19,22]
 /* المستويات: كل عشرة فيها إطار ولوحة وأيقونة بالعاشرة، والباقي عملات */
 const RANKS=[['برونزي','#e0985a','#7a3a0e'],['فضي','#d5e2ef','#4d6076'],['ذهبي','#ffd23f','#a8650a'],['ألماسي','#7df0ff','#1f6fb8'],['أسطوري','#ff8af0','#6a22b0']],LVMAX=50;
 const rankOf=l=>Math.min(4,Math.max(0,Math.ceil(l/10)-1));
-const LROAD=[...Array(LVMAX)].map((_,k)=>{const n=k+1,b=rankOf(n),q=n%10,s=setOf('level',b),g={5:16,15:23,25:28,45:44}[n];return{n,b,r:n===1?null:g?RW.i('sk'+g):q===4?RW.i(s.f):q===7?RW.i(s.p):q===0?RW.i('ic'+(51+b)):RW.c((q===9?200:q===5?120:60)+b*(q===9?150:50))}});
+const LROAD=[...Array(LVMAX)].map((_,k)=>{const n=k+1,b=rankOf(n),q=n%10,s=setOf('level',b),g={5:16,15:23,25:28,45:44,35:83,48:80}[n];return{n,b,r:n===1?null:g?RW.i('sk'+g):q===4?RW.i(s.f):q===7?RW.i(s.p):q===0?RW.i('ic'+(51+b)):RW.c((q===9?200:q===5?120:60)+b*(q===9?150:50))}});
 const icoN=id=>/^ic5[1-5]$/.test(id)?+id.slice(2):0;
 const snOf=s=>{if(!s.sn||s.sn.k!==SEAS.k)s.sn={k:SEAS.k,p:v4Pts(v4State(s)),f:[],v:[]};s.sn.f=arrOf(s.sn.f);s.sn.v=arrOf(s.sn.v);if(!s.sn.m2){s.sn.m2=1;s.sn.f=s.sn.f.filter(n=>![2,10,22].includes(n));s.sn.v=s.sn.v.filter(n=>![5,26].includes(n))}return s.sn};
-const snTier=p=>Math.min(SEAS.max,Math.floor(p/SEAS.per)),lcOf=s=>{if(!s.lcm){s.lcm=1;s.lc=arrOf(s.lc).filter(n=>![5,15,25,45].includes(n))}return arrOf(s.lc)};
+const snTier=p=>Math.min(SEAS.max,Math.floor(p/SEAS.per)),lcOf=s=>{if(!s.lcm){s.lcm=1;s.lc=arrOf(s.lc).filter(n=>![5,15,25,45].includes(n))}if(s.lcm<2){s.lcm=2;s.lc=arrOf(s.lc).filter(n=>n!==35&&n!==48)}return arrOf(s.lc)};
 /* بعد آخر درجة: صندوق عملات كل 200 نقطة */
 const sxMore=s=>Math.max(0,Math.floor((snOf(s).p-SEAS.max*SEAS.per)/200)),sxBox=RW.c(250);
 const sxReady=s=>{const q=snOf(s),t=snTier(q.p),L=LVL(s).lv,vip=isVip(s);return{pass:[...PASS.slice(0,t).flatMap(x=>[...(q.f.includes(x.n)?[]:[['f',x.n]]),...(vip&&!q.v.includes(x.n)?[['v',x.n]]:[])]),...(sxMore(s)>(q.x||0)?[['b',(q.x||0)+1]]:[])],lv:LROAD.slice(0,Math.min(L,LVMAX)).filter(x=>x.r&&!lcOf(s).includes(x.n)).map(x=>['l',x.n])}};
