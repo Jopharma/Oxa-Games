@@ -2,9 +2,11 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>محطة الصحراوي</title><meta name="description" content="محطة وقود على الطريق الصحراوي: عبّي، بيع، صلّح، وكبّر محطتك.">
 <meta name="theme-color" content="#12343b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="محطة الصحراوي">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="station.css?v=2f92876e"></head>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="station.css?v=e16d3601"></head>
 <body><div id="st"></div>
-<script>window.K3={load:()=>import('./three.module.min.js')}</script>
-<script src="station.js?v=2f92876e"></script>
+<script src="../identity.js?v=11"></script><script>window.K3={load:()=>import('./three.module.min.js')}</script>
+<script src="station.js?v=e16d3601"></script>
 <script>STN.boot({base:''});if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
-</body></html>
+<script>
+ if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.ready.then(()=>caches.open('oxa-suits-1')).then(c=>c.add(OxaLook.current().img)).catch(()=>{});
+ </script></body></html>
