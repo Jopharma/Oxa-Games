@@ -28,6 +28,6 @@ body:not(.inroom) #rbar{display:none!important}
 body:not(.inroom) #toast{z-index:9999;background:#0b2c47f5;border-color:#4ed9fd;color:#fff;max-width:92vw;white-space:normal;text-align:center}body:not(.inroom) #toast.on{top:calc(var(--hud) + var(--st) + 8px)}
 .ar-c:has(.pt-hv) .fast-row{display:none!important}
 #lbHome .lb-play:has(small){font-size:24px!important;padding-block:6px!important}
-@media(max-width:899px) and (orientation:portrait){#lbStage:has(.pt-bar){margin-top:0}.ar-b0:has(.pt-bar) .ar-rail{top:54px!important}.ar-b0:has(.pt-bar) .ar-r:nth-child(3){display:none!important}.pt-bar{width:max-content}.ar-b0:has(.pt-in:not(.n1)) .ar-r b{display:none}.ar-b0:has(.pt-in:not(.n1)) .ar-r>span{width:40px;height:40px}}
+@media(max-width:899px) and (orientation:portrait){#lbStage:has(.pt-bar){margin-top:0}.ar-b0:has(.pt-bar) .ar-rail{top:54px!important}.ar-b0:has(.pt-bar) .ar-r:nth-child(3){display:none!important}.pt-bar{width:max-content}.ar-b0:has(.pt-in:not(.n1)) .ar-r b{display:none}.ar-b0:has(.pt-in:not(.n1)) .ar-r>span{width:40px;height:40px}.ar-b0:has(.pt-in.n8) .ar-rail{grid-auto-flow:column}.ar-b0:has(.pt-in.n8) .ar-r{width:44px}}
 #lbHome .lb-play em{font:800 1em/1.15 var(--lbf);display:inline-flex;gap:.4em;align-items:baseline;white-space:nowrap}#lbHome .lb-play:has(#ptClk){font-size:21px!important}
 .ar-b0:has(.n4,.n5,.n6,.n7,.n8) .ar-r:nth-child(3){display:none!important}.ar-b0:has(.n4,.n5,.n6,.n7,.n8) .ar-r small{display:none!important}.ar-b0:has(.n6,.n7,.n8) .ar-r b{display:none}

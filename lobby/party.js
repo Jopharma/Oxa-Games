@@ -124,7 +124,7 @@ window.ptOpt=()=>{const d=data;if(!ptOn())return;const k=ptG(d),t=d[d.type]||{};
  if(k==='cold')h=ptSeg(tx('عدد القضايا','Cases'),[1,3,5].map(n=>[n,n]),d.n||3,v=>`setN(${v})`);
  const y=arnD.open&&arnD.dataset.k==='opt'?arnD.scrollTop:0;arnOpen('opt',`<header><h2>${gN(k)}</h2>${arnX()}</header>${ptHost()?'':`<p>${tx('المضيف بس بيغيّر الإعدادات.','Only the host can change these.')}</p>`}<div class="pt-opt">${h}</div>${aB('ar-b',"document.getElementById('arnD').close()",tx('تمام','Done'))}`);arnD.scrollTop=y};
 /* ---- رسم المنصة وأزرار اللعب ---- */
-const PTX=[0,[50],[34,66],[20,50,80],[26,74,8,92],[20,50,80,34,66],[14,38,62,86,30,70],[14,38,62,86,26,50,74],[14,38,62,86,8,34,66,92]];
+const PTX=[0,[50],[34,66],[20,50,80],[20,80,37,63],[20,50,80,34,66],[14,38,62,86,30,70],[14,38,62,86,26,50,74],[14,38,62,86,12,37,63,88]];
 function ptStage(wide,flat){const tight=wide||flat;const d=ptOn()?data:null,E=d?ptAll(d).sort((a,b)=>(b[0]===me)-(a[0]===me)||(b[0]===d.host)-(a[0]===d.host)).slice(0,8):[[me,{name:lbName()||lt('nname'),av:AV}]],n=E.length;
  const mid={1:0,2:0,3:1,4:0,5:1}[n]??1,ord=E.slice(1);ord.splice(mid,0,E[0]);const F=n<4?n:n===4?2:n===5?3:4;
  const men=ord.map(([i,p],j)=>{const my=i===me,b=j>=F;return arMan(d&&!my?p:{...p,av:AV,name:p.name},{me:my,id:my?'me':i,host:d&&n>1&&i===d.host,c:`pt-${b?'b':'f'} ${p.off?'away ':''}${my&&arnWinT>Date.now()?'cheer':''}" style="left:${n===1?50:50+(PTX[n][j]-50)*(tight&&n>3?.74:1)}%`,b:!d||n<2?'':p.off?LI(LIC.x):i===d.host||p.rdy?LI(AI.ok):'…',k:p.off?'off':i===d?.host||p.rdy?'ok':'wait'})}).join('');
