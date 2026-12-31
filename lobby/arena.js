@@ -12,28 +12,18 @@ const arPod=(c='rgb(var(--lbg))')=>`<svg class="ar-pod" viewBox="0 0 400 122" ar
 /* شخص واقف: الاسم فوق راسه وحالته تحت رجليه */
 const arMan=(p,o={})=>`<div class="ar-man ${o.c||''}" ${o.id?`data-cid="${esc(o.id)}"`:''}><span class="ar-nm ${o.me?'me':''}">${o.host?'♛ ':''}${esc(p.name||'؟')}</span>${crewFigure(p.av,0)}${o.b?`<span class="ar-st ${o.k||''}">${o.b}</span>`:''}</div>`;
 /* ---- الشلّة: مين معزوم قبل ما تبدأ ---- */
-let crewFriends=[];const arnInv=new Set();
-function crewList(){for(const i of arnInv)if(!crewFriends.some(f=>f.id===i))arnInv.delete(i);if(!document.body.classList.contains('inroom'))lbHome();if(arnD.open&&arnD.dataset.k==='inv')arnInvDraw()}
+let crewFriends=[];
+function crewList(){if(!document.body.classList.contains('inroom'))lbHome();if(arnD.open&&arnD.dataset.k==='inv')ptSheet()}
 const frSkin=x=>{const n=Number(x?.skin);if(Number.isInteger(n)&&n>=0&&n<64)return n;return(Number(x?.portrait)||0)%8},frAv=f=>[0,0,0,0,0,frSkin(f.x),0,0];
 const arnD=document.createElement('dialog');arnD.id='arnD';arnD.className='arn';document.body.append(arnD);
 arnD.addEventListener('click',e=>{if(e.target===arnD)arnD.close()});arnD.addEventListener('close',()=>{if(!arnD.open)arnD.innerHTML='';lbHome()});
 const arnOpen=(k,h)=>{arnD.dir=lbDir();arnD.dataset.k=k;arnD.innerHTML=h;if(!arnD.open){arnD.showModal();lbFx('open')}};
 const arnX=()=>aB('ar-x',"document.getElementById('arnD').close()",LI(LIC.x),`aria-label="${lt('close')}"`);
-function arnInvDraw(){const L=crewFriends,on=L.filter(f=>f.on),off=L.length-on.length;
- arnOpen('inv',`<header><h2>${tx('ادعُ أصحابك','Invite friends')}</h2>${arnX()}</header>${!arcOn()?`<p>${tx('عشان تعزم أصحابك لازم تفعّل قائمة الأصحاب أول مرة. وبتقدر دايماً تفتح غرفة وتبعت الكود.','Turn on your friends list first. You can always open a room and share its code.')}</p>`:on.length?`<p>${tx('اختار مين بدك، وبتوصلهم الدعوة أول ما تبدأ.','Pick who joins. They get the invite as soon as you start.')}</p><div class="ar-inv">${on.map(f=>aB(arnInv.has(f.id)?'on':'',`arnTog('${f.id}')`,`${crewFigure(frAv(f),84)}<b>${esc(f.name)}</b><small>${lt('on')}</small><i>${LI(arnInv.has(f.id)?AI.ok:AI.plus)}</i>`,`aria-pressed="${arnInv.has(f.id)}"`)).join('')}</div>`:`<p>${L.length?tx('ولا واحد من أصحابك متصل هسا. افتح غرفة وابعثلهم الكود.','None of your friends are online. Open a room and send them the code.'):tx('لسا ما عندك أصحاب بالقائمة. ضيفهم بكودهم، أو افتح غرفة وابعثلهم الرابط.','No friends yet. Add them by code, or open a room and share the link.')}</p>`}
- <div class="ar-two">${on.length?aB('ar-b',"document.getElementById('arnD').close()",tx('تمام','Done')):aB('ar-b',"document.getElementById('arnD').close();lbOpen(lbGame())",tx('افتح غرفة','Open a room'))}${aB('ar-b2',"document.getElementById('arnD').close();oxaNavigate('friends')",tx('قائمة الأصحاب','Friends list'))}</div>${on.length&&off?`<small class="ar-mut">${tx('غير متصلين:','Offline:')} ${lbNum(off)}</small>`:''}`)}
-window.arnInvite=()=>{arnInvDraw();if(arcOn()&&arcName())friendPreview()};window.lbGame=()=>lbG;
-window.arnTog=id=>{if(arnInv.has(id))arnInv.delete(id);else if(arnInv.size>=7)return toast(tx('أكثر إشي 7','Seven at most'));else arnInv.add(id);lbFx('sel');arnInvDraw();lbHome()};
-let arnBusy=false;
-async function arnRoom(make,label){if(arnBusy||room)return false;if(!lbName()){suggestGuest($('playerName'));localStorage.setItem('jb_name',lbName());toast(tx('سميناك ','Your name is ')+lbName())}
- arnBusy=true;const ids=[...arnInv];try{await make();if(!room)return false;let bad=0;for(const id of ids)try{await arcInviteSend(id)}catch(e){bad++}arnInv.clear();
-  if(ids.length)toast(bad?tx('الغرفة جاهزة، بس في دعوات ما وصلت. ابعثلهم الكود','Room is ready, but some invites failed. Share the code'):tx('وصلت الدعوات','Invites sent'));return true}catch(e){toast(netErr(e));return false}finally{arnBusy=false}}
-window.arnStart=()=>{const g=LBG[lbG];if(g.go){toast(['st','pt','an'].includes(lbG)?tx(gN(lbG)+' لعبة لاعب واحد',gN(lbG)+' is single player'):tx('معلّم إلها غرف لحالها. ادعُ صاحبك من جوّا اللعبة','M3allem has its own rooms. Invite from inside'));return lbRun(lbG,'go')}lbFx('go');lbSplash(lbG);return arnRoom(g.room)};
-window.arnCup=()=>arnOpen('cup',`<header><h2>${tx('بطولة الشلّة','Party Cup')}</h2>${arnX()}</header><div class="ar-cup">♛</div><p>${tx('3 أو 5 محطات، والقرعة بتختار ألعاب بتناسب عددكم. نقاط كل محطة بتنجمع، والأول بيتوّج.','3 or 5 stops. The draw picks games that fit your group, points add up, and the winner is crowned.')}</p><p>${tx('بنفتح غرفة، وبس يدخلوا أصحابك (2 لـ 8) اكبس «اسحب القرعة».','We open a room. When your friends are in (2 to 8), press start.')}</p>${aB('ar-b gold',"arnCupGo()",tx('افتح غرفة البطولة','Open the cup room'))}`);
-window.arnCupGo=async()=>{arnD.close();if(await arnRoom(()=>createHub()))for(let i=0;i<20;i++){if(data&&room){cupOpen();break}await new Promise(r=>setTimeout(r,150))}};
+window.lbGame=()=>lbG;
+window.arnCup=()=>room?cupOpen():arnOpen('cup',`<header><h2>${tx('بطولة الشلّة','Party Cup')}</h2>${arnX()}</header><div class="ar-cup">♛</div><p>${tx('3 أو 5 محطات، والقرعة بتختار ألعاب بتناسب عددكم. نقاط كل محطة بتنجمع، والأول بيتوّج.','3 or 5 stops. The draw picks games that fit your group, points add up, and the winner is crowned.')}</p><p>${tx('ادعُ أصحابك عاللوبي (2 لـ 8) وبعدها اكبس «بطولة الشلّة» مرة ثانية.','Invite friends to your lobby (2 to 8), then open Party Cup again.')}</p>${aB('ar-b gold',"document.getElementById('arnD').close();ptInvite()",tx('ادعُ أصحابك','Invite friends'))}`);
 /* ---- المهام ---- */
-const QEN={r:n=>`Play ${n} rounds`,w:n=>`Win ${n} times`,b:n=>`Play ${n} main games`,sv:n=>`Solve ${n} cold cases`,f:n=>`Finish ${n} Jam3a sessions`,gk:n=>`Play ${n} different games`,ca:()=>'Expose the chameleon by vote',pk:n=>`Knowledge Kingdom rooms: ${n}`,pf:n=>`Final Countdown rooms: ${n}`,pb:n=>`Number 1 rooms: ${n}`,pd:n=>`Finish Dafsha: ${n}`,rm:n=>`Play with friends ${n} times`,sd:n=>`Finish ${n} M3allem days`};
-const qN=c=>aEn()?QEN[c[0]](c[1]):c[2],QG={sv:'cold',f:'jb',ca:'jb',pk:'kd',pf:'fl',pb:'fb',pd:'df',sd:'sn'};
+const QEN={pn:n=>`Escape Petra ${n} time(s)`,sh:n=>`Serve customers for ${n} station day(s)`,solo:n=>`Finish ${n} solo game(s)`,r:n=>`Play ${n} rounds`,w:n=>`Win ${n} times`,b:n=>`Play ${n} main games`,sv:n=>`Solve ${n} cold cases`,f:n=>`Finish ${n} Jam3a sessions`,gk:n=>`Play ${n} different games`,ca:()=>'Expose the chameleon by vote',pk:n=>`Knowledge Kingdom rooms: ${n}`,pf:n=>`Final Countdown rooms: ${n}`,pb:n=>`Number 1 rooms: ${n}`,pd:n=>`Finish Dafsha: ${n}`,rm:n=>`Play with friends ${n} times`,sd:n=>`Finish ${n} M3allem days`};
+const qN=c=>aEn()?QEN[c[0]](c[1]):c[2],QG={pn:'pt',sh:'st',sv:'cold',f:'jb',ca:'jb',pk:'kd',pf:'fl',pb:'fb',pd:'df',sd:'sn'};
 const qI=t=>QG[t]?`<img alt="" src="${LBA[QG[t]]}">`:`<span class="ic" style="--c:${(CHI[t]||CHI.r)[0]}">${LI((CHI[t]||(t==='rm'?['',LIC.pp]:CHI.r))[1])}</span>`;
 const qList=(s,P)=>{const p=s.ch?.[P],k=P==='d'?DAYK():WEEKK(),live=p?.k===k,q=live?p:{k,done:[],cl:[],cld:1};const cl=q.cld?arrOf(q.cl):arrOf(q.done);return chQ(P,q).map((c,i)=>({c,i,v:live?Math.min(c[1],chProg(s,P,c)):0,dn:arrOf(q.done).includes(i),got:cl.includes(i)}))};
 const qRw=(c,p)=>`<span class="rw">${lbCoin}${lbNum(c)}<u>+${lbNum(p)} ${tx('باس','pass')}</u></span>`;
@@ -41,7 +31,7 @@ const qCard=(x,on,c,p)=>`<div class="ar-qc ${x.got?'got':x.dn?'can':''}">${qI(x.
 function arnQst(s){const D=qList(s,'d'),W=qList(s,'w'),ok=dgOk(s),at=dgAt(s),pd=s.ch?.d?.k===DAYK()?s.ch.d:{},pw=s.ch?.w?.k===WEEKK()?s.ch.w:{},SR=SQ.map((q,i)=>({c:q,i,v:sqV(s,i),dn:sqV(s,i)>=q[1],got:sqHas(s,i)})),L=P=>left(P);
  const all=(P,p,L,n,x)=>{const c=L.filter(q=>q.got).length;return `<div class="ar-all ${p.all?'got':''}"><span>${LI(AI.gift)}</span><div><b>${tx('استلمت الثلاثة؟ إلك زيادة','Claim all three for a bonus')}</b>${aBar(c,3)}</div>${p.all?`<span class="dn">${LI(AI.ok)}</span>`:c>=3?aB('ar-b gold',`arnQAll('${P}')`,tx('استلم','Claim')):qRw(n,x)}</div>`};
  return `<div class="arn ar-q"><section class="ar-dg"><h3>${tx('هدية اليوم','Daily gift')}<small>${ok?tx('جاهزة','Ready'):tx('ارجع بكرا','Back tomorrow')}</small></h3><div>${DGF.map((c,i)=>{const got=ok?i<at:i<(at||7),now0=ok&&i===at;return `<${now0?'button type="button" onclick="arnGift()"':'div'} class="${got?'got':now0?'now':''}"><small>${tx('يوم','Day')} ${lbNum(i+1)}</small>${coinP(c,38)}<b>${lbNum(c)}</b>${got?LI(AI.ok):''}</${now0?'button':'div'}>`}).join('')}</div></section>
- <h3>${tx('مهام اليوم','Today')}<small>${L('d')}</small></h3><div class="ar-ql">${D.map(x=>qCard(x,`arnQ('d',${x.i})`,x.c[3],20)).join('')}${all('d',pd,D,100,30)}</div>
+ <p class="club-info">${tx('أول خمس محاولات فردية مكتملة باليوم بتعطيك نقاط باس. مكافأة معلّم بتيجي من المطعم نفسه.','The first five solo finishes each day give pass points. Restaurant coins come from M3allem.')}</p><h3>${tx('مهام اليوم','Today')}<small>${L('d')}</small></h3><div class="ar-ql">${D.map(x=>qCard(x,`arnQ('d',${x.i})`,x.c[3],20)).join('')}${all('d',pd,D,100,30)}</div>
  <h3>${tx('مهام الأسبوع','This week')}<small>${L('w')}</small></h3><div class="ar-ql">${W.map(x=>qCard(x,`arnQ('w',${x.i})`,x.c[3],60)).join('')}${all('w',pw,W,300,100)}</div>
  <h3>${tx('مهام الموسم','Season quests')}<small>${lbFr(SR.filter(x=>x.got).length,SQ.length)}</small></h3><div class="ar-ql">${SR.sort((a,b)=>(a.got-b.got)||(b.dn-a.dn)||(b.v/b.c[1]-a.v/a.c[1])).map(x=>qCard(x,`arnSq(${x.i})`,x.c[3],x.c[4])).join('')}</div>
  <p class="ar-mut">${tx('نقاط الباس بتنزل مع الجائزة. اللي ما بتستلمه من مهام اليوم والأسبوع بينزل لحسابك لحاله لما تتجدد.','Pass points come with the reward. Unclaimed daily and weekly rewards are added for you when they refresh.')}</p></div>`}
@@ -51,29 +41,27 @@ window.arnQAll=P=>{const s=ldS(),p=s.ch?.[P];if(!p||p.k!==(P==='d'?DAYK():WEEKK(
 window.arnGift=()=>{const s=ldS();if(!dgOk(s))return;const n=DGF[dgAt(s)];s.dl={k:DAYK(),n:(s.dl?.n||0)+1};s.bonus=(s.bonus||0)+n;arnPay(s,[RW.c(n)])};
 window.arnSq=i=>{const s=ldS();if(!SQ[i]||!sqReady(s).includes(i))return;const q=snOf(s);q.qc=arrOf(q.qc);q.qc.push(i);s.bonus=(s.bonus||0)+SQ[i][3];s.chDone=(s.chDone||0)+1;snAdd(s,SQ[i][4]);arnPay(s,[RW.c(SQ[i][3])])};
 /* ---- الإتقان ---- */
-function arnMst(s){return `<div class="arn ar-q"><p class="ar-mut">${tx('كل لعبة إلها طريق وآخره سكين ما بينشرى. بيحسب أرقامك من أول يوم لعبت.','Every game has a track that ends with a skin you cannot buy. It counts from your first match.')}</p>${Object.keys(MST).map(k=>{const T=MST[k],g=skNo(T[4][1].id),o=skOwn(g,s),h=mstG(s)[k],nx=T.findIndex((_,i)=>!mstOk(s,k,i));return `<section class="ar-ms" style="${lbR(k)}"><div class="hd"><img alt="" src="${LBA[k]}"><div><h3>${gN(k)}</h3><small>${nx<0?tx('خلّصت الطريق كله','Track complete'):mstT(k,nx)}</small>${nx<0?'':aBar(mstV(s,k,nx),T[nx][0][1])}</div>${skFig(g,92,o?'':'sil')}</div><div class="tr">${T.map(([m,r],i)=>{const st=mstHas(s,k,i)?'got':mstOk(s,k,i)?'can':'no';return `<${st==='can'?`button type="button" onclick="arnMs('${k}',${i})"`:'div'} class="${st}" title="${esc(mstT(k,i))}"><span>${rwPic(r,r.t==='i'?44:36)}</span><b>${r.t==='i'?skName(skNo(r.id)):lbNum(r.v)}</b><small>${st==='can'?tx('استلم','Claim'):mstT(k,i)}</small>${st==='got'?LI(AI.ok):''}</${st==='can'?'button':'div'}>`}).join('')}</div></section>`}).join('')}</div>`}
-window.arnMs=(k,i)=>{const s=ldS();if(!MST[k]?.[i]||!mstOk(s,k,i)||mstHas(s,k,i))return;const r=MST[k][i][1],m=mstG(s);m[k]=arrOf(m[k]);m[k].push(i+1);if(r.t==='c'){s.bonus=(s.bonus||0)+r.v;s.nx=(s.nx||0)+r.v}else if(r.t==='x')s.xp=(s.xp||0)+r.v;else{s.own=arrOf(s.own);if(!s.own.includes(r.id))s.own.push(r.id)}sxSave(s);sxShow([r])};
+const masteryPrize=(s,k,i,r)=>i===4&&(k==='pt'||k==='st')&&skOwn(skNo(r.id),s)&&!mstHas(s,k,i)?RW.c(750):r;
+function arnMst(s){return `<div class="arn ar-q"><p class="ar-mut">${tx('كل لعبة إلها طريق وآخره سكين ما بينشرى، واللعب لحالك بينحسب كمان. إذا السكين معك من قبل، جائزتك 750 عملة.','Every game has a track that ends with a skin you cannot buy. Practice counts too. Previous owners get 750 coins.')}</p>${Object.keys(MST).map(k=>{const T=MST[k],g=skNo(T[4][1].id),o=skOwn(g,s),h=mstG(s)[k],nx=T.findIndex((_,i)=>!mstOk(s,k,i));return `<section class="ar-ms" style="${lbR(k)}"><div class="hd"><img alt="" src="${LBA[k]}"><div><h3>${gN(k)}</h3><small>${nx<0?tx('خلّصت الطريق كله','Track complete'):mstT(k,nx)}</small>${nx<0?'':aBar(mstV(s,k,nx),T[nx][0][1])}</div>${skFig(g,92,o?'':'sil')}</div><div class="tr">${T.map(([m,r],i)=>{r=masteryPrize(s,k,i,r);const st=mstHas(s,k,i)?'got':mstOk(s,k,i)?'can':'no';return `<${st==='can'?`button type="button" onclick="arnMs('${k}',${i})"`:'div'} class="${st}" title="${esc(mstT(k,i))}"><span>${rwPic(r,r.t==='i'?44:36)}</span><b>${r.t==='i'?skName(skNo(r.id)):lbNum(r.v)}</b><small>${st==='can'?tx('استلم','Claim'):mstT(k,i)}</small>${st==='got'?LI(AI.ok):''}</${st==='can'?'button':'div'}>`}).join('')}</div></section>`}).join('')}</div>`}
+window.arnMs=(k,i)=>{const s=ldS();if(!MST[k]?.[i]||!mstOk(s,k,i)||mstHas(s,k,i))return;const r=masteryPrize(s,k,i,MST[k][i][1]),m=mstG(s);m[k]=arrOf(m[k]);m[k].push(i+1);if(r.t==='c'){s.bonus=(s.bonus||0)+r.v;s.nx=(s.nx||0)+r.v}else if(r.t==='x')s.xp=(s.xp||0)+r.v;else{s.own=arrOf(s.own);if(!s.own.includes(r.id))s.own.push(r.id)}sxSave(s);sxShow([r])};
 /* ---- اللوبي ---- */
 const arRail=(ic,t,sub,act,b,c)=>aB('ar-r',act,`${b?`<i class="lb-bd">${b}</i>`:''}<span style="--c:${c}">${LI(ic)}</span><b>${t}</b><small>${sub}</small>`);
 function arPass(s){const q=snOf(s),t=snTier(q.p),n=sxReady(s).pass.length,x=PASS.find(z=>z.n>t&&(skNo(z.f.id)||skNo(z.v.id))),g=x?skNo(x.f.id)||skNo(x.v.id):42;return aB('ar-pass',"sxOpen('pass')",`${n?`<i class="lb-bd">${n}</i>`:''}<span class="t"><small>${left2()}</small><b>${tx(SEAS.n,'Winter Season')}</b><span class="ar-bar"><i style="width:${t>=SEAS.max?100:q.p%SEAS.per}%"></i><em>${tx('درجة','Tier')} ${lbNum(t)} / ${lbNum(SEAS.max)}</em></span></span>${skFig(g,76)}<span class="nx"><small>${x?`${tx('درجة','Tier')} ${lbNum(x.n)}${skNo(x.f.id)?'':' VIP'}`:'VIP'}</small><b>${skName(g)}</b></span>`)}
-const arSt=n=>`<div class="ar-slot s${n}">${aB('',"arnInvite()",`<span>${LI(AI.plus)}</span><small>${tx('ادعُ صاحب','Invite')}</small>`)}</div>`;
 let arnWinT=0;
-function lbHome(){const g=LBG[lbG],s=ldS(),wide=matchMedia('(min-width:900px) and (min-height:520px)').matches,flat=matchMedia('(max-height:519px) and (orientation:landscape)').matches,D=qList(s,'d'),mr=mstReady(s).length,qr=qReady(s)-mr,F=arnOffers()[0],inv=[...arnInv].map(i=>crewFriends.find(f=>f.id===i)).filter(Boolean),on=arcOn()?crewFriends.filter(f=>f.on).length:0,max=wide?4:2;
+function lbHome(){const g=LBG[lbG],s=ldS(),wide=matchMedia('(min-width:900px) and (min-height:520px)').matches,flat=matchMedia('(max-height:519px) and (orientation:landscape)').matches,D=qList(s,'d'),mr=mstReady(s).length,qr=qReady(s)-mr,F=arnOffers()[0],on=arcOn()?crewFriends.filter(f=>f.on).length:0;
  document.documentElement.style.setProperty('--lbg',g.c);
- const ord=[1,2,3,4].slice(0,max).map((n,i)=>inv[i]?arMan({name:inv[i].name,av:frAv(inv[i])},{c:'s'+n+' pend',b:aB('',`arnTog0('${inv[i].id}')`,LI(LIC.x),`aria-label="${tx('شيله','Remove')}"`)}):i<2?arSt(n):'').join('');
+ const U=ptUI(wide,flat);
  const rail=`<div class="ar-rail r">${arRail(LIC.tgt,tx('المهام','Quests'),lbFr(D.filter(x=>x.dn).length,3),"sxOpen('ch')",qr,'#7df0a8')}${arRail(LIC.med,tx('إتقان','Mastery'),tx('طريق كل لعبة','Game tracks'),"sxOpen('ms')",mr,'#ffb46b')}${arRail(LIC.up,lt('lvl'),`${lt('lv')} ${lbNum(LVL(s).lv)}`,"sxOpen('lv')",sxReady(s).lv.length,'#8fe6ff')}</div><div class="ar-rail l">${arRail(AI.tag,tx('عروض اليوم','Deals'),skName(F),"arnShop('sk')",0,'#ff7aa8')}${arRail(LIC.cup,tx('بطولة الشلّة','Party Cup'),tx('3 أو 5 محطات','3 or 5 stops'),"arnCup()",0,'#ffd23f')}${arRail(LIC.star,lt('rank'),`${lbNum(arcScore(s).weekPoints)} ${lt('pts')}`,"lbRank()",0,'#c79bff')}</div>`;
- const h=`<div class="ar-a">${arPass(s)}</div><div class="ar-b0">${rail}<div class="ar-stage" id="lbStage"><div class="ar-in">${arPod()}${ord}${arMan({name:lbName()||lt('nname'),av:AV},{me:1,c:'s0'+(arnWinT>Date.now()?' cheer':''),id:'me'})}${aB('ar-wear',"arnShop('sk')",LI(AI.shirt)+tx('غيّر السكين','Change skin'))}${inv.length>max?`<span class="ar-more">+${inv.length-max}</span>`:''}</div></div></div>
- <div class="ar-c"><div class="ar-game" style="${lbR(lbG)}">${aB('m',`lbOpen('${lbG}')`,`<img alt="" src="${LBA[lbG]}" draggable="false"><span><small>${tx('لعبة الشلّة','Your game')}</small><b>${gN(lbG)}</b><u>${gS(lbG)}</u></span>`)}<div class="k">${aB('ar',"lbStep(-1)",LI(LIC[aEn()?'l':'r']),`aria-label="${lt('prev')}"`)}${aB('w',"arnSwap()",tx('بدّل','Change'))}${aB('ar',"lbStep(1)",LI(LIC[aEn()?'r':'l']),`aria-label="${lt('next')}"`)}</div></div>
- <button type="button" class="lb-play" id="lbPlay" onclick="lbPlay()">${LI(LIC.play)}${inv.length?tx('ابدأ مع الشلّة','Start with party'):tx('العب','PLAY')}</button><div class="ar-sub">${g.solo?aB('lb-sub',"lbRunN('solo')",LI(LIC[g.soloT?'med':'bot'])+`<span>${lt('solo')}</span>`):aB('lb-sub',"arnInvite()",LI(LIC.pp)+`<span>${tx('ادعُ أصحابك','Invite')}</span>`)}${aB('lb-sub',"oxEntryOpen()",LI(LIC.key)+`<span>${tx('عندي كود','I have a code')}</span>`)}</div></div>
- ${wide?`<div class="ar-d"><section><h3>${tx('أصحابك','Friends')}<small>${arcOn()?`${lbNum(on)} ${lt('onF')}`:''}</small></h3>${crewFriends.length?crewFriends.slice(0,4).map(f=>`<div class="ar-fr ${f.on?'on':''}">${crewFigure(frAv(f),46)}<div><b>${esc(f.name)}</b><small>${lt(f.on?'on':'off')}</small></div>${f.on?aB(arnInv.has(f.id)?'on':'',`arnTog0('${f.id}')`,LI(arnInv.has(f.id)?AI.ok:AI.plus),`aria-label="${tx('ادعُ','Invite')} ${esc(f.name)}"`):''}</div>`).join(''):`<p>${arcOn()?tx('ضيف أصحابك بكودهم وبيطلعوا هون.','Add friends by code and they show up here.'):tx('فعّل قائمة الأصحاب عشان تشوف مين متصل وتعزمهم.','Turn on friends to see who is online.')}</p>`}${aB('ar-b2',"oxaNavigate('friends')",tx('كل الأصحاب','All friends'))}</section><section><h3>${tx('مهام اليوم','Today')}<small>${left('d')}</small></h3>${D.map(x=>`<div class="ar-mq ${x.got?'got':x.dn?'can':''}">${qI(x.c[0])}<div><b>${qN(x.c)}</b>${aBar(x.dn?x.c[1]:x.v,x.c[1])}</div></div>`).join('')}${aB('ar-b2',"sxOpen('ch')",qr?tx('استلم جوائزك','Claim rewards'):tx('كل المهام','All quests'))}</section></div>`:''}`;
+ const h=`<div class="ar-a">${arPass(s)}</div><div class="ar-b0">${rail}<div class="ar-stage" id="lbStage"><div class="ar-in">${U.stage}</div></div></div>
+ <div class="ar-c">${quickGames()}<div class="ar-game"  style="${lbR(lbG)}">${aB('m',`lbOpen('${lbG}')`,`<img alt="" src="${LBA[lbG]}" draggable="false"><span><small>${lbG==='pt'?tx('رعب · فردي','Horror · Solo'):(g.p+'  '+tx('لاعب','players'))}</small><b>${gN(lbG)}</b><u>${gS(lbG)}</u></span>`)}<div class="k">${aB('ar',"lbStep(-1)",LI(LIC[aEn()?'l':'r']),`aria-label="${lt('prev')}"`)}${aB('w',"arnSwap()",tx('بدّل','Change'))}${aB('ar',"lbStep(1)",LI(LIC[aEn()?'r':'l']),`aria-label="${lt('next')}"`)}</div></div>
+ ${U.play}</div>
+ ${wide?`<div class="ar-d"><section><h3>${tx('أصحابك','Friends')}<small>${arcOn()?`${lbNum(on)} ${lt('onF')}`:''}</small></h3>${crewFriends.length?crewFriends.slice(0,4).map(f=>`<div class="ar-fr ${f.on?'on':''}">${crewFigure(frAv(f),46)}<div><b>${esc(f.name)}</b><small>${lt(f.on?'on':'off')}</small></div>${f.on&&!ptHas(f.id)?aB(ptSent.has(f.id)?'on':'',`ptCall('${f.id}')`,LI(ptSent.has(f.id)?AI.ok:AI.plus),`aria-label="${tx('ادعُ','Invite')} ${esc(f.name)}"`):''}</div>`).join(''):`<p>${arcOn()?tx('ضيف أصحابك بكودهم وبيطلعوا هون.','Add friends by code and they show up here.'):tx('فعّل قائمة الأصحاب عشان تشوف مين متصل وتعزمهم.','Turn on friends to see who is online.')}</p>`}${aB('ar-b2',"oxaNavigate('friends')",tx('كل الأصحاب','All friends'))}</section><section><h3>${tx('مهام اليوم','Today')}<small>${left('d')}</small></h3>${D.map(x=>`<div class="ar-mq ${x.got?'got':x.dn?'can':''}">${qI(x.c[0])}<div><b>${qN(x.c)}</b>${aBar(x.dn?x.c[1]:x.v,x.c[1])}</div></div>`).join('')}${aB('ar-b2',"sxOpen('ch')",qr?tx('استلم جوائزك','Claim rewards'):tx('كل المهام','All quests'))}</section></div>`:''}`;
  $('lbHome').classList.toggle('flat',flat);lbHTML('lbHome',h)}
-window.arnTog0=id=>{if(arnInv.has(id))arnInv.delete(id);else if(arnInv.size<7)arnInv.add(id);lbFx('sel');lbHome()};
-window.lbRunN=m=>{if(!lbName())return lbOpen(lbG);lbRun(lbG,m)};
 document.addEventListener('click',e=>{const m=e.target.closest('.ar-man:not(.pend)');if(!m||e.target.closest('button'))return;m.classList.remove('cheer');void m.offsetWidth;m.classList.add('cheer');lbFx('sel')});
 /* فزت؟ شخصيتك بتحتفل أول ما ترجع للوبي */
 const arnWin=()=>{const h=(ldS().hist||[]).slice(-1)[0];if(h?.w&&Date.now()-h.t<18e4&&localStorage.getItem('oxa_wt')!==String(h.t)){localStorage.setItem('oxa_wt',h.t);arnWinT=Date.now()+4000;lbHome()}};
 /* ---- تذاكر الألعاب ---- */
-const GSH={kd:['جاوب صح واحتل الخريطة','Answer and conquer the map'],jb:['ضحك وكتابة وتصويت','Write, laugh and vote'],fl:['سمّي الصورة قبل الوقت','Name it before time runs out'],fb:['10 ألعاب كرة قدم','10 football games'],df:['20 تحدي بخرائط من الأردن','20 challenges on Jordan maps'],sn:['افتح مطعمك بعمّان','Run your Amman restaurant'],st:['كبّر محطتك عالصحراوي','Grow your highway station'],pt:['انزل بسراجك واطلع بالكنز','Go down, get out rich'],an:['درفت وسباقات بشوارع عمّان','Drift and race across Amman'],cold:['استجوب، فتّش، واتهم','Question, search, accuse'],hub:['غرفة وحدة لكل الألعاب','One room for every game']},gS=k=>GSH[k][aEn()?1:0];
+const GSH={kd:['جاوب صح واحتل الخريطة','Answer and conquer the map'],jb:['ضحك وكتابة وتصويت','Write, laugh and vote'],fl:['سمّي الصورة قبل الوقت','Name it before time runs out'],fb:['10 ألعاب كرة قدم','10 football games'],df:['20 تحدي بخرائط من الأردن','20 challenges on Jordan maps'],sn:['افتح مطعمك بعمّان','Run your Amman restaurant'],st:['كبّر محطتك عالصحراوي','Grow your highway station'],pt:['رعب ونجاة في السيق والخزنة','Survive the guardian of the Siq'],an:['درفت وسباقات بشوارع عمّان','Drift and race across Amman'],cold:['استجوب، فتّش، واتهم','Question, search, accuse'],hub:['غرفة وحدة لكل الألعاب','One room for every game']},gS=k=>GSH[k][aEn()?1:0];
 let arnPick=false;window.arnSwap=()=>{arnPick=true;oxaNavigate('games')};window.arnGame=k=>{if(!arnPick)return lbOpen(k);arnPick=false;lbPick(k);o5Set('home')};
 function lbGames(){const last=lbKey((ldS().hist||[]).slice(-1)[0]?.g),s=ldS();lbHTML('lbGames',`<h1 class="lb-h">${arnPick?tx('اختار لعبة الشلّة','Choose your game'):tx('الألعاب','Games')}</h1><div class="lb-f" role="group">${[['all','all'],['quiz','quiz'],['fun','fun'],['trick','trick'],['party','partyC']].map(([k,l])=>`<button type="button" class="${lbCat===k?'on':''}" aria-pressed="${lbCat===k}" onclick="lbCatGo('${k}')">${lt(l)}</button>`).join('')}</div><div class="ar-tk">${LBK.filter(k=>lbCat==='all'||LBG[k].cat.split(' ').includes(lbCat)).map(k=>{const m=MST[k]?MST[k].filter((_,i)=>mstOk(s,k,i)).length:-1;return `<button type="button" class="${k===lbG?'on':''}" data-g="${k}" style="${lbR(k)}" onclick="arnGame('${k}')"><img alt="" src="${LBA[k]}" draggable="false"><span class="t">${k===last?`<i>${tx('آخر لعبة','Last played')}</i>`:''}<b>${gN(k)}</b><small>${gS(k)}</small>${m<0?'':`<u class="sr" role="img" aria-label="${tx('إتقان','Mastery')} ${m} / 5">${[0,1,2,3,4].map(i=>`<i class="${i<m?'y':''}"></i>`).join('')}</u>`}</span><span class="n"><b dir="ltr">${LBG[k].p}</b><small>${LBG[k].p==='1'?tx('لاعب','player'):tx('لاعبين','players')}</small></span></button>`}).join('')}</div>`)}
 /* ---- غرفة اللبس ---- */
@@ -83,9 +71,9 @@ const skPrice=n=>arnOffers().includes(n)?Math.round(SKDB[n][3]*.8/50)*50:SKDB[n]
 const skHow=n=>{const c=SKDB[n][4],k=c[0],v=c.slice(1);return c==='shop'?'':k==='f'?tx(`الباس، درجة ${v}`,`Pass tier ${v}`):k==='v'?tx(`باس VIP، درجة ${v}`,`VIP tier ${v}`):k==='l'?tx(`المستوى ${v}`,`Level ${v}`):tx(`إتقان ${gN(v)}`,`${gN(v)} mastery`)};
 const skGo=n=>{const k=SKDB[n][4][0];return k==='l'?'lv':k==='m'?'ms':'pass'};
 let arnTab='sk',arnTry={},arnSure=0;
-window.arnShop=t=>{arnTab=t||'sk';arnTry={};if(o5Page!=='shop')oxaNavigate('shop');else shopR()};
+window.arnShop=t=>{dressFilter='all';arnTab=t||'sk';arnTry={};if(o5Page!=='shop')oxaNavigate('shop');else shopR()};
 window.arnSet=(t,id)=>{arnTry=arnTry[t]===id?{}:{[t]:id};arnSure=0;lbFx('sel');shopR();if(scrollY>220&&innerWidth<900)scrollTo({top:0,behavior:lbMotion()?'smooth':'auto'})};
-window.arnBuy=()=>{const t=Object.keys(arnTry)[0],id=arnTry[t];if(!t)return;const s=ldS(),n=skNo(id),pr=n?skPrice(n):O5ITEM[id].price;if(arrOf(s.own).includes(id))return;if(coinsOf(s)<pr)return toast(tx('رصيدك ما بيكفي','Not enough coins'));if(!arnSure){arnSure=1;shopR();return}
+window.arnBuy=()=>{const t=Object.keys(arnTry)[0],id=arnTry[t];if(!t)return;const s=ldS(),n=skNo(id),pr=n?skPrice(n):O5ITEM[id]?.price;if(!Number.isSafeInteger(pr)||pr<0||!Number.isSafeInteger(coinsOf(s))||!Number.isSafeInteger((s.spent||0)+pr))return;if(arrOf(s.own).includes(id))return;if(coinsOf(s)<pr)return toast(tx('رصيدك ما بيكفي','Not enough coins'));if(arnSure!==id+'|'+pr){arnSure=id+'|'+pr;shopR();return}
  arnSure=0;if(!n){buy(id);arnTry={};shopR();return}if(SKDB[n][4]!=='shop')return;s.spent=(s.spent||0)+pr;s.own=arrOf(s.own);s.own.push(id);svS(s);skWear(n);arnTry={};renderProfile();lbAll();fx('win',[60,40,60]);try{confetti()}catch(e){}document.querySelector('#shopCard .ar-man')?.classList.add('cheer');toast(tx('صار إلك: ','You got ')+skName(n))};
 window.arnWear=(t,id)=>{if(t==='cr'){const n=skNo(id);skWear(n);arnTry={};lbAll();shopR()}else{arnTry={};o5Equip(t,id);lbAll()}lbFx('sel')};
 window.arnColor=n=>{skWear(n);arnTry={};lbFx('sel');lbAll();shopR()};
@@ -95,16 +83,16 @@ function itCell(it,s,w){const own=arrOf(s.own).includes(it.id),on=s.eq?.[it.type
 const arnLeft=()=>{const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);const m=Math.max(1,Math.ceil((e-n)/6e4));return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
 shopR=function(){const box=$('shopCard');if(!box||o5Page!=='shop'||document.body.classList.contains('inroom'))return;try{const s=ldS(),own=arrOf(s.own),w=arrOf(v3Load('wish_'+me,[])),e=EQ(),t=Object.keys(arnTry)[0],id=arnTry[t],it=O5ITEM[id],n=t==='cr'?skNo(id):AV[5],c=coinsOf(s),has=it&&own.includes(id),pr=it&&(t==='cr'?skPrice(n):it.price),G=(L,f,k='')=>`<div class="ar-g ${k}">${L.map(x=>f(x,s,w)).join('')}</div>`,H=(a,b='')=>`<h3>${a}<small>${b}</small></h3>`;
  const wearing=t==='cr'?AV[5]===n:it&&s.eq?.[t]===id,bar=!it?`<div><small>${tx('لابس هسا','Wearing now')}</small><b>${skName(AV[5]>15?AV[5]:AV[5]%8)}</b></div>${aB('ar-b',"oxaNavigate('me')",tx('ملفي','Profile'))}`
- :`<div><small>${has?tx('عندك','You own it'):tx('بتجرّب','Trying')} · ${rN(it.rare)}</small><b>${t==='cr'?skName(n):esc(it.name)}</b></div>${has?aB('ar-b',wearing&&t!=='cr'?`arnWear('${t}','')`:`arnWear('${t}','${id}')`,wearing?(t==='cr'?tx('لابسه','Wearing'):tx('شيله','Remove')):tx('البسه','Wear')):it.src?aB('ar-b',`sxOpen('${it.sk?skGo(n):it.src==='season'?'pass':'lv'}')`,it.sk?skHow(n):tx('كيف باخده؟','How to get')):`${aB('ar-h '+(w.includes(id)?'on':''),`o5Wish('${id}')`,LI(AI.heart),`aria-label="${tx('الأمنيات','Wishlist')}" aria-pressed="${w.includes(id)}"`)}${c>=pr?aB('ar-b gold',"arnBuy()",arnSure?tx('أكيد؟','Sure?')+` ${lbNum(pr)}`:`${lbCoin}${lbNum(pr)}`):`<span class="ar-sh">${lbCoin}${lbNum(pr)}<small>${tx('ضايلك','Need')} ${lbNum(pr-c)}</small></span>`}`}`;
+ :`<div><small>${has?tx('عندك','You own it'):tx('بتجرّب','Trying')} · ${rN(it.rare)}</small><b>${t==='cr'?skName(n):esc(it.name)}</b></div>${has?aB('ar-b',wearing&&t!=='cr'?`arnWear('${t}','')`:`arnWear('${t}','${id}')`,wearing?(t==='cr'?tx('لابسه','Wearing'):tx('شيله','Remove')):tx('البسه','Wear')):it.src?aB('ar-b',`sxOpen('${it.sk?skGo(n):it.src==='season'?'pass':'lv'}')`,it.sk?skHow(n):tx('كيف باخده؟','How to get')):`${aB('ar-h '+(w.includes(id)?'on':''),`o5Wish('${id}')`,LI(AI.heart),`aria-label="${tx('الأمنيات','Wishlist')}" aria-pressed="${w.includes(id)}"`)}${c>=pr?aB('ar-b gold',"arnBuy()",arnSure===id+'|'+pr?tx('أكيد؟','Sure?')+` ${lbNum(pr)}`:`${lbCoin}${lbNum(pr)}`):`<span class="ar-sh">${lbCoin}${lbNum(pr)}<small>${tx('ضايلك','Need')} ${lbNum(pr-c)}</small></span>`}`}`;
  const F=arnOffers(),earn=SKK.filter(x=>SKDB[x][4]!=='shop'),rare=(a,b)=>SKDB[b][2]-SKDB[a][2]||SKDB[b][3]-SKDB[a][3];let h='';
- if(arnTab==='sk')h=`${H(tx('عروض اليوم','Today\'s deals'),tx('بتتبدل بعد ','New in ')+`<b dir="ltr">${arnLeft()}</b>`)}${G(F,skCell,'of')}${H(tx('سكينات المتجر','Shop skins'),lbFr(SKSH.filter(x=>skOwn(x,s)).length,SKSH.length))}${G(SKSH.filter(x=>!F.includes(x)).sort(rare),skCell)}${H(tx('بتكسبها كسب','Earned skins'),tx('من الباس والمستويات والإتقان','Pass, levels and mastery'))}${G(earn.sort(rare),skCell)}`;
+ if(arnTab==='sk')h=skinShelves(s,F,earn,G,H,rare);
  else if(arnTab==='own'){const S=SKK.filter(x=>skOwn(x,s)),I=[...OXS.list,...OXS.extra].filter(x=>own.includes(x.id)),W=[...new Set(w)].filter(x=>O5ITEM[x]&&!own.includes(x)&&(skNo(x)||O5ITEM[x].nw)),old=SHOP.filter(x=>['fr','np'].includes(x[3])&&!O5ITEM[x[0]]?.nw&&own.includes(x[0]));
   h=(S.length?H(tx('السكينات','Skins'),lbFr(S.length,SKK.length))+G(S.sort(rare),skCell):'')+(I.length?H(tx('الإطارات واللوحات','Frames and plates'))+G(I,itCell):'')+(!S.length&&!I.length?`<p class="lb-em">${tx('لسا ما عندك إشي. العب واجمع عملات، أو افتح الباس.','Nothing yet. Play for coins or open the pass.')}</p>`:'')+(W.length?H(tx('الأمنيات','Wishlist'))+`<div class="ar-g">${W.map(x=>skNo(x)?skCell(skNo(x),s,w):itCell(O5ITEM[x],s,w)).join('')}</div>`:'')+(old.length?H(tx('مقتنياتك القديمة','Older items'),tx('ما عادت تنباع، بس بتضل إلك','No longer sold, still yours'))+old.map(x=>{const on=s.eq?.[x[3]]===x[0];return `<div class="lb-row"><span>${esc(x[1])}</span>${aB('',`o5Equip('${x[3]}','${on?'':x[0]}')`,on?tx('شيله','Remove'):tx('البسه','Wear'))}</div>`}).join(''):'')}
  else h=[5,4,3,2].map(r=>{const L=OXS.list.filter(x=>x.type===arnTab&&x.rare===r);return L.length?H(rN(r))+G(L,itCell,arnTab):''}).join('');
- const ff=t==='fr'?id:e.fr,np=t==='np'?id:e.np,hh=`<div class="arn ar-shop"><h1 class="lb-h">${tx('غرفة اللبس','Dressing room')}</h1><div class="ar-top"><div class="ar-dress" style="--rc:${SKC[n>15?SKDB[n][2]:1]}">${arPod('#ffc93c')}<div class="ar-man">${skFig(n,0)}</div><div class="fr">${SK3({av:AV,fr:ff},74)}</div>${np?`<div class="pl">${NP({name:oxsName(),np})}</div>`:''}${t==='cr'?`<p>${aEn()?'':SKDB[n][5]}</p>`:''}<div class="cl" role="group" aria-label="${tx('ألوان البدلة المجانية','Free suit colours')}">${SKB.map((_,i)=>`<button type="button" class="${AV[5]%8===i&&AV[5]<16?'on':''}" aria-label="${skName(i)}" onclick="arnColor(${i})" style="background:${['#28c9ea','#ff9a32','#ff4d63','#8a5cff','#22cf83','#3f78ff','#ff6fd0','#eef6ff'][i]}"></button>`).join('')}</div><div class="bar">${bar}</div></div></div>
+ const ff=t==='fr'?id:e.fr,np=t==='np'?id:e.np,hh=`<div class="arn ar-shop"><h1 class="lb-h">${tx('غرفة اللبس','Dressing room')}</h1><div class="ar-top"><div class="ar-dress" style="--rc:${SKC[n>15?SKDB[n][2]:1]}">${arPod('#ffc93c')}<div class="ar-man">${skFig(n,0)}</div><button class="try3" type="button" onclick="oxaTry(${skIx([0,0,0,0,0,n])})">${tx('جرّب 3D','Try 3D')}</button><div hidden></div><div class="fr">${SK3({av:AV,fr:ff},74)}</div>${np?`<div class="pl">${NP({name:oxsName(),np})}</div>`:''}${t==='cr'?`<p>${aEn()?'':SKDB[n][5]}</p>`:''}<div class="cl" role="group" aria-label="${tx('ألوان البدلة المجانية','Free suit colours')}">${SKB.map((_,i)=>`<button type="button" class="${AV[5]%8===i&&AV[5]<16?'on':''}" aria-label="${skName(i)}" onclick="arnColor(${i})" style="background:${['#28c9ea','#ff9a32','#ff4d63','#8a5cff','#22cf83','#3f78ff','#ff6fd0','#eef6ff'][i]}"></button>`).join('')}</div><div class="bar">${bar}</div></div></div>
  <div class="ar-rest"><div class="ar-tb" role="group">${[['sk',tx('السكينات','Skins')],['fr',tx('الإطارات','Frames')],['np',tx('اللوحات','Plates')],['own',tx('عندي','Mine')]].map(([k,l])=>aB(arnTab===k?'on':'',`arnTb('${k}')`,l,`aria-pressed="${arnTab===k}"`)).join('')}</div>${h}<div class="ar-two" style="margin-top:22px">${aB('ar-b2',"sxOpen('pass')",tx('باس الموسم','Season pass'))}${aB('ar-b2',"v4OpenGifts()",tx('الهدايا','Gifts'))}</div></div></div>`;
  if(box.dataset.k!==hh){box.dir=lbDir();box.innerHTML=hh;box.dataset.k=hh}}catch(err){console.error('OXA shop',err)}};
-window.arnTb=k=>{arnTab=k;arnTry={};arnSure=0;lbFx('sel');shopR()};
+window.arnTb=k=>{dressFilter='all';arnTab=k;arnTry={};arnSure=0;lbFx('sel');shopR()};
 setInterval(()=>{if(o5Page==='shop'&&!document.hidden)shopR()},60000);
 /* ---- ملف اللاعب ---- */
 window.lbMeTab=t=>{lbTab=t;document.body.dataset.lbt=t;lbMe()};
@@ -113,9 +101,9 @@ function lbMe(){const s=ldS(),L=LVL(s),b=rankOf(L.lv),e=EQ(),n=lbName(),A=ACH.fi
  const H=(s.hist||[]).slice(-6).reverse(),el=$('lbMe'),wear=[['fr',e.fr],['np',e.np]].filter(x=>x[1]),own=SKK.filter(x=>skOwn(x,s)).length;
  const sec=lbTab==='ac'?`<div class="lb-sec"><div class="lb-ach">${[...ACH].sort((a,b)=>!!s.ach[b.id]-!!s.ach[a.id]).map(a=>`<div class="${s.ach[a.id]?'y':''}"><span aria-hidden="true">${a.ic}</span><b>${esc(a.n)}</b><small>${esc(a.d)}</small></div>`).join('')}</div></div>`
  :lbTab==='lk'?`<div class="lb-sec"><div class="lb-row">${skFig(skIx(AV),44)}<span>${skName(AV[5]>15?AV[5]:AV[5]%8)}<small>${tx('السكينات عندك','Skins owned')} ${lbFr(own,SKK.length)}</small></span><button type="button" onclick="arnShop('own')">${tx('بدّل','Change')}</button></div>${wear.map(([t,id])=>`<div class="lb-row"><span>${t==='fr'?SK3({av:AV,fr:id},44):NP({name:n||lt('nname'),np:id})}</span><b>${esc(O5ITEM[id]?.name||'')}</b><button type="button" onclick="equip('${t}','');lbAll()">${lt('take')}</button></div>`).join('')}<button type="button" class="lb-sub" style="width:100%;margin-top:10px" onclick="arnShop('sk')">${lt('shop')}</button></div>`
- :lbTab==='ico'?'':`<div class="lb-sec"><h3>${tx('رفّ الجوائز','Trophy shelf')} <small>${lbFr(A.length,ACH.length)}</small></h3><button type="button" class="ar-shelf" onclick="lbMeTab('ac')" aria-label="${lt('ach')}">${[0,1,2,3,4].map(i=>A[i]?`<span class="y" title="${esc(A[i].n)}">${A[i].ic}</span>`:`<span>${LI(AI.lock)}</span>`).join('')}</button>${rows.length?`<h3>${lt('perG')}</h3>${rows.map(([k,x])=>`<div class="lb-row"><img alt="" src="${LBA[k]}"><span>${gN(k)}<small>${x.map(([v,l])=>`${l} ${v}`).join(' · ')}</small></span></div>`).join('')}`:''}${H.length?`<h3>${lt('last')}</h3>${H.map(h=>{const k=lbKey(h.g)||'jb';return `<div class="lb-row"><img alt="" src="${LBA[k]}"><span>${k==='jb'&&GAMES[h.g]?esc(GAMES[h.g].n):gN(k)}<small>${ago(h.t)}</small></span><b>${h.w?lt('win'):h.sc?`${lbNum(h.sc)} ${lt('pts')}`:''}</b></div>`}).join('')}`:rows.length?'':`<p class="lb-em">${lt('none')}</p>`}<button type="button" class="dng" onclick="if(confirm('${lt('resetQ')}')){resetStats();AV[5]%=8;avEd();lbAll()}">${lt('reset')}</button></div>`;
+ :lbTab==='ico'?'':`<div class="lb-sec"><h3>${tx('رفّ الجوائز','Trophy shelf')} <small>${lbFr(A.length,ACH.length)}</small></h3><button type="button" class="ar-shelf" onclick="lbMeTab('ac')" aria-label="${lt('ach')}">${[0,1,2,3,4].map(i=>A[i]?`<span class="y" title="${esc(A[i].n)}">${A[i].ic}</span>`:`<span>${LI(AI.lock)}</span>`).join('')}</button>${rows.length?`<h3>${lt('perG')}</h3>${rows.map(([k,x])=>`<div class="lb-row"><img alt="" src="${LBA[k]}"><span>${gN(k)}<small>${x.map(([v,l])=>`${l} ${v}`).join(' · ')}</small></span></div>`).join('')}`:''}${soloStats(s)}${H.length?`<h3>${lt('last')}</h3>${H.map(h=>{const k=lbKey(h.g)||'jb';return `<div class="lb-row"><img alt="" src="${LBA[k]}"><span>${k==='jb'&&GAMES[h.g]?esc(GAMES[h.g].n):gN(k)}<small>${ago(h.t)}</small></span><b>${h.w?lt('win'):h.sc?`${lbNum(h.sc)} ${lt('pts')}`:''}</b></div>`}).join('')}`:rows.length?'':`<p class="lb-em">${lt('none')}</p>`}<button type="button" class="dng" onclick="if(confirm('${lt('resetQ')}')){resetStats();AV[5]%=8;avEd();lbAll()}">${lt('reset')}</button></div>`;
  const h=`<div class="ar-pf" style="--rd:${RANKS[b][2]};--rk:${RANKS[b][1]}"><div class="pst">${arPod(RANKS[b][1])}<div class="ar-man">${crewFigure(AV,0)}</div></div><div class="nu">${[[lvBadge(L.lv,44)+`<span>${aEn()?['Bronze','Silver','Gold','Diamond','Legend'][b]:RANKS[b][0]}</span>`,''],[lbNum(r),lt('rounds')],[lbNum(w),lt('wins')],[lbNum(s.best),lt('top')],[`<span class="lb-fr">${lbNum(pl?Math.min(100,Math.round(w/pl*100)):0)}%</span>`,lt('rate')],[lbNum(sk),lt('streak')]].map(([v,l])=>`<div class="${l?'':'rk'}"><b>${v}</b>${l}</div>`).join('')}</div><div class="nmp">${e.np?NP({name:n||lt('nname'),np:e.np}):`<strong>${esc(n||lt('nname'))}</strong>`}</div><div class="xb"><span class="lb-xp"><i style="--v:${L.pc}%"></i></span><p><span>${lbFr(L.e-L.lo,L.hi-L.lo)} ${lt('xp')}</span><span>${lbNum(L.hi-L.e)} ${lt('to')} ${lbNum(L.lv+1)}</span></p></div></div>
- <div class="lb-f" role="group">${[['st','stats'],['ac','ach'],['ico','ico'],['lk','look']].map(([k,l])=>`<button type="button" class="${lbTab===k?'on':''}" aria-pressed="${lbTab===k}" onclick="lbMeTab('${k}')">${lt(l)}</button>`).join('')}</div>`;
+ ${passport(s)}${sync111.card()}<div class="lb-f" role="group">${[['st','stats'],['ac','ach'],['ico','ico'],['lk','look']].map(([k,l])=>`<button type="button" class="${lbTab===k?'on':''}" aria-pressed="${lbTab===k}" onclick="lbMeTab('${k}')">${lt(l)}</button>`).join('')}</div>`;
  /* حقل الاسم ثابت عشان الكتابة ما تنقطع لما تتحدث الأرقام */
  if(!$('lbMeA')){el.innerHTML='<div id="lbMeA"></div><label class="lb-nm" id="lbMeN"><span></span><input class="nmi" id="lbNm2" maxlength="15"></label><div id="lbMeB"></div>';const i=$('lbNm2');i.addEventListener('input',()=>{const p=$('playerName');p.value=i.value;try{localStorage.setItem('jb_name',i.value.trim())}catch(e){}p.dispatchEvent(new Event('input',{bubbles:true}));lbHud()});i.addEventListener('change',()=>$('playerName').dispatchEvent(new Event('change',{bubbles:true})))}
  lbHTML('lbMeA',h);lbHTML('lbMeB',sec);$('lbMeN').firstChild.textContent=lt('name');if(!n)$('lbMeN').classList.add('need');const i=$('lbNm2');if(document.activeElement!==i)i.value=$('playerName').value;i.placeholder=lt('nameP')}
@@ -147,4 +135,110 @@ function crewStrip(d){const E=Object.entries(d.players||{}).filter(([,p])=>p?.na
 function crewVS(d){if(!lbMotion()||document.hidden)return;const L=Object.values(d.players||{}).filter(isLive);if(L.length<2)return;$('crewVS')?.remove();const el=document.createElement('div');el.id='crewVS';const f=p=>`<div>${crewFigure(p.av,L.length===2?150:L.length<5?112:84)}<b>${esc(p.name)}</b></div>`;el.innerHTML=`<section><h2>${esc(HUBG[hubNow(d)][0])}</h2><div>${L.length===2?f(L[0])+'<strong>VS</strong>'+f(L[1]):L.map(f).join('')}</div></section>`;document.body.append(el);setTimeout(()=>el.remove(),1650)}
 function crewPodium(s){const pt=p=>Number(p.score)||0,W=s.filter(p=>pt(p)===pt(s[0])),rk=p=>s.findIndex(q=>pt(q)===pt(p))+1,F=s.filter(p=>rk(p)<=3).slice(0,6),O=F.length===3?[F[1],F[0],F[2]]:F;
  return `<section class="arn ar-win"><h3>${W.length>1?'تعادل على القمّة':'بطل الشلّة'}</h3><div>${O.map(p=>`<article class="r${rk(p)} ${rk(p)===1?'cheer':''}">${crewFigure(p.av,rk(p)===1?132:98)}<b>${esc(p.name)}</b><em><strong>${rk(p)}</strong>${pt(p)} نقطة</em></article>`).join('')}</div></section><button class="secondary" onclick="shareRes()">شارك النتيجة</button>`}
+// Separate practice records from ranked results. Offline expeditions are settled
+// on return to the lobby, by receipt, once. The same daily limit applies to all.
+function settleTrips(){
+ let pending;try{pending=JSON.parse(localStorage.oxa_trip_queue||'[]')}catch{return}
+ if(!Array.isArray(pending)||!pending.length)return;
+ const s=ldS(),games=['kd','fl','fb','cold','df','st','pt','sn'],today=DAYK();
+ const ids=arrOf(s.tripIds),pay=s.tripPay?.day===today?s.tripPay:{day:today,n:0};
+ let tokens=0,points=0,added=0;
+ s.solo=s.solo||{};s.hist=arrOf(s.hist);
+ for(const x of pending.slice(-40)){
+  if(!games.includes(x?.g)||typeof x.id!=='string'||ids.includes(x.id))continue;
+  const r=s.solo[x.g]||{n:0,w:0,best:0},sc=clampTrip(x.sc),win=x.w===1;
+  ids.push(x.id);r.n++;r.w+=+win;r.best=Math.max(r.best,sc);s.solo[x.g]=r;
+  s.hist.push({g:x.g,t:+x.t||Date.now(),sc,w:+win,solo:1});added++;
+  if(pay.n<5){tokens+=x.g==='sn'?0:x.g==='pt'&&win?90:win?50:25;points+=x.g==='pt'&&win?35:win?20:12;pay.n++}
+ }
+ if(added){
+  s.tripIds=ids.slice(-80);s.tripPay=pay;s.hist=s.hist.slice(-100);
+  s.bonus=(s.bonus||0)+tokens;snAdd(s,points);svS(s);
+  const saved=arrOf(ldS().tripIds);
+  if(!ids.slice(-Math.min(added,40)).every(i=>saved.includes(i)))return;
+  if(points)setTimeout(()=>toast(tx('مكافأة اللعب الفردي','Solo rewards')+'  +'+tokens+' 🪙  ·  +'+points+' '+tx('باس','pass')),450)
+ }
+ localStorage.removeItem('oxa_trip_queue')
+}
+function clampTrip(n){return Math.floor(Math.max(0,Math.min(999999,Number(n)||0)))}
+window.oxaSoloDone=(g,sc,w)=>{OxaLook.record(g,sc,w);settleTrips();if(!room)lbAll()};
+window.addEventListener('pageshow',e=>{if(e.persisted){settleTrips();lbAll()}});
+function settledPractice(loc,k,d){
+ if(!loc||loc.paid)return;loc.paid=true;
+ const player=d.players[me],sc=k==='fl'?d.fl.ok?.[me]?.n||0:player?.score||0;
+ const won=k==='fl'?flRank(d)[0]===me:sc>0&&sc===Math.max(...Object.values(d.players).map(p=>p.score||0));
+ window.oxaSoloDone(k,sc,won)
+}
+function soloStats(s){
+ const rows=Object.entries(s.solo||{}).filter(([k,v])=>LBG[k]&&v.n).sort((a,b)=>b[1].n-a[1].n);
+ if(!rows.length)return '';
+ return '<h3>'+tx('لعبك الفردي','Solo record')+'</h3>'+rows.map(([g,v])=>`<div class="lb-row"><img alt="" src="${LBA[g]}"><span>${gN(g)}<small>${tx('المحاولات المكتملة','Finished')} ${lbNum(v.n)} · ${tx('الفوز','Wins')} ${lbNum(v.w)}</small></span><b>${g==='pt'&&+localStorage.oxa_night_time?lbNum(+localStorage.oxa_night_time)+'s':lbNum(v.best)}</b></div>`).join('')
+}
+const closet=document.createElement('dialog');closet.id='closet';document.body.append(closet);
+function ownedSkins(){let s=ldS();return [0,1,2,3,4,5,6,7,...SKK.filter(k=>skOwn(k,s))]}
+window.quickWear=(n=-1)=>{
+ const owned=ownedSkins();if(n!==-1){if(!owned.includes(n))return;skWear(n);lbAll();closet.close();return}
+ closet.dir=lbDir();closet.innerHTML=`<header><h2>${tx('خزانتك','Your locker')}</h2>${aB('closeX','closeCloset()',LI(LIC.x),'aria-label="'+lt('close')+'"')}</header>
+ <p>${tx('اختار شخصيتك لكل الألعاب','Choose your player for all games')}</p><div class="closet-items">${owned.map(k=>`<button type="button" onclick="quickWear(${k})" aria-pressed="${skIx(AV)===k}">${skFig(k,82)}<b>${skName(k)}</b></button>`).join('')}</div>
+ ${aB('shop-more','openSkins()',LI(AI.shirt)+tx('غرفة اللبس والمتجر','Shop & dressing room'))}`;
+ if(!closet.open)closet.showModal()
+};
+window.closeCloset=()=>closet.close();
+window.openSkins=()=>{closet.close();arnShop('sk')};
+let previewDispose=()=>{};
+closet.addEventListener('close',()=>previewDispose());
+window.oxaTry=async n=>{
+ if(!SKA[n])return;
+ previewDispose();let disposed=false,id=0,renderer;
+ previewDispose=()=>{disposed=true;cancelAnimationFrame(id);renderer?.dispose();renderer?.forceContextLoss?.();renderer=null};
+ closet.dir=lbDir();closet.innerHTML=`<header><h2>${esc(skName(n))}</h2>${aB('closeX','closeCloset()',LI(LIC.x),'aria-label="'+lt('close')+'"')}</header><div class="oxa-rotate">${skFig(n,234)}</div><p class="hint">${tx('جاري تجهيز مجسّم دفشة','Loading Dafsha preview')}</p><div class="try-foot">${aB('shop-more','closeCloset()',tx('رجوع للمتجر','Back to shop'))}</div>`;
+ if(!closet.open)closet.showModal();
+ const pane=closet.querySelector('.oxa-rotate'),msg=closet.querySelector('.hint');
+ try{
+  const T=await K3.load();if(disposed)return;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,50);
+  const hero=DFG.hero(0,dfAv(AV),'',n);scene.add(hero.g);
+  const key=new T.DirectionalLight(0xfff4e6,2.4);key.position.set(3,5,4);
+  scene.add(key,new T.HemisphereLight(0xfffaff,0x91afd9,2.1));
+  renderer=new T.WebGLRenderer({alpha:true,antialias:true});const w=pane.clientWidth,h=pane.clientHeight;renderer.setSize(w,h);renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,1.28,4.15);cam.lookAt(0,1,0);
+  pane.replaceChildren(renderer.domElement);msg.textContent=tx('مجسّم دفشة · اسحب لتدويره','Dafsha model · drag to rotate');
+  let angle=.28,start=null,prev=0;
+  pane.onpointerdown=e=>{start=e.clientX;pane.setPointerCapture(e.pointerId)};
+  pane.onpointermove=e=>{if(start==null)return;angle+=(e.clientX-start)*.021;start=e.clientX};
+  pane.onpointercancel=pane.onlostpointercapture=pane.onpointerup=()=>start=null;
+  function spin(t){
+   if(disposed||!closet.open)return;id=requestAnimationFrame(spin);
+   if(t-prev<32)return;prev=t;
+   hero.g.rotation.y=angle+(start==null&&lbMotion()?.15*Math.sin(t*.001):0);renderer.render(scene,cam)
+  }spin(100)
+ }catch{msg.textContent=tx('معاينة السكن بوضع التوافق','Compatibility preview')}
+};
+let dressFilter='all';
+window.pickFilter=key=>{dressFilter=key;shopR()};
+function dressFilters(){
+ return '<div class="gear-filters">'+[['all','الكل','All'],['cheap','ضمن رصيدك','Affordable'],['new','غير مملوك','Unowned'],['earned','مكافآت','Earned']].map(([k,a,b])=>aB(k===dressFilter?'sel':'',`pickFilter('${k}')`,tx(a,b))).join('')+'</div>'
+}
+function skinList(list,s){
+ return list.filter(n=>dressFilter==='all'||(dressFilter==='new'&&!skOwn(n,s))||(dressFilter==='cheap'&&SKDB[n][4]==='shop'&&!skOwn(n,s)&&skPrice(n)<=coinsOf(s))||(dressFilter==='earned'&&SKDB[n][4]!=='shop'))
+}
+function skinShelves(s,F,earn,G,H,rare){
+ const offer=skinList(F,s),regular=skinList(SKSH.filter(n=>!F.includes(n)),s),gifts=skinList(earn,s);
+ let out=dressFilters();
+ if(offer.length)out+=H(tx('عروض اليوم','Today’s deals'),tx('بتتبدل بعد ','New in ')+`<b dir="ltr">${arnLeft()}</b>`)+G(offer,skCell,'of');
+ if(regular.length)out+=H(tx('سكينات المتجر','Shop skins'),lbFr(SKSH.filter(x=>skOwn(x,s)).length,SKSH.length))+G(regular.sort(dressFilter==='cheap'?(a,b)=>skPrice(a)-skPrice(b):rare),skCell);
+ if(gifts.length)out+=H(tx('سكينات المكافآت','Earned skins'),tx('الباس والمستويات والإتقان','Pass, levels and mastery'))+G(gifts.sort(rare),skCell);
+ if(!offer.length&&!regular.length&&!gifts.length)out+='<p class="no-gear">'+tx('ما في سكن ضمن هالاختيار. اجمع مكافآت المهام أو غيّر الفلتر.','No matches. Claim quest rewards or switch filters.')+'</p>'+aB('ar-b2',"sxOpen('ch')",tx('مهماتك','Quests'));
+ return out
+}
+function passport(s){
+ const skin=skIx(AV),n=SKK.filter(k=>skOwn(k,s)).length+8,t=snTier(snOf(s).p),d=qList(s,'d').filter(q=>q.dn).length;
+ return `<div class="passport">${aB('',"quickWear()",LI(AI.shirt)+`<b>${skName(skin)}</b><small>${lbFr(n,SKK.length+8)} ${tx('سكن','skins')}</small>`)}${aB('',"sxOpen('pass')",LI(LIC.med)+`<b>${tx('الباس','Pass')}</b><small>${lbFr(t,SEAS.max)}</small>`)}${aB('',"sxOpen('ch')",LI(LIC.tgt)+`<b>${tx('مهام اليوم','Today')}</b><small>${lbFr(d,3)}</small>`)}</div>`
+}
+window.fastSelect=k=>{if(!LBG[k])return;if(k===lbG)lbOpen(k);else lbPick(k)};
+function quickGames(){
+ const f=[...new Set(['df','pt',lbG,'an','sn','st','cold','fb','kd','fl','jb'])].slice(0,5);
+ return '<div class="fast-row">'+f.map(k=>aB(k===lbG?'selected':'',`fastSelect('${k}')`,`<img alt="" src="${LBA[k]}"><b>${k==='pt'?tx('البترا','Petra'):gN(k)}</b>`,`aria-label="${gN(k)}" aria-pressed="${k===lbG}"`)).join('')+'</div>'
+}
+
 skFix();
+try{localStorage.jb_av=JSON.stringify(AV);settleTrips()}catch(err){console.warn('Trip',err)}

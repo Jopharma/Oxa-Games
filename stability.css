@@ -1,0 +1,24 @@
+#net111[hidden],#net111 button[hidden]{display:none!important}
+#net111{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 64px) auto auto 50%;transform:translateX(-50%);z-index:224000;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 28px);border-radius:17px;padding:8px 13px;font:700 13px/1.5 system-ui,sans-serif;color:#fff;background:#0a1c30f7;border:1px solid #ffbe6090;box-shadow:0 5px 22px #0006;pointer-events:none}
+#net111 i,.safe111 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#ffbd61}
+#net111.ready i,.safe111 .dot[data-state=ok]{background:#48e6aa}
+#net111 button,.safe111 button,#cloudChoice button{pointer-events:auto;width:auto;min-height:40px;margin:0;border:0;background:#96f0ff;color:#092039;font:800 13px/1.35 system-ui;border-radius:12px;padding:8px 13px}
+#net111 button{max-width:112px;flex-shrink:0}
+#lbBoot .prep111,.df-ld .prep111{display:grid;justify-items:center;gap:9px;font:700 13px/1.6 system-ui,sans-serif;color:#cff8ff;z-index:1}
+#lbBoot .prep111 progress,#dfg .prep111 progress{display:block;appearance:none;border:0;direction:ltr;width:min(54vw,218px);height:5px;overflow:hidden;border-radius:6px;background:#87d3ee2e;accent-color:#48e1f4}
+.prep111 progress::-webkit-progress-bar{background:#87d3ee2e}
+.prep111 progress::-webkit-progress-value{background:linear-gradient(90deg,#0b96ca,#49e9fd);border-radius:6px}
+.safe111{display:flex;align-items:center;gap:9px;border:1px solid #7acce939;background:#09253cc2;border-radius:18px;padding:12px 14px;margin:12px auto;text-align:start}
+.safe111 span{flex:1;font:700 13px/1.45 system-ui,sans-serif;color:#d8f8ff}
+.safe111 .dot[data-state=busy]{background:#6edfff}
+.safe111 .dot[data-state=warn]{background:#ffaf70}
+#cloudChoice{color:#e4f5ff;max-width:min(370px,94vw);max-height:85dvh;overflow:auto;margin:auto;padding:22px;background:#081c32;border:1px solid #79e4ff66;border-radius:24px;font:600 15px/1.55 system-ui}
+#cloudChoice::backdrop{background:#010914cc}
+#cloudChoice h2{margin:0 0 12px;font-size:21px;color:#fff}
+#cloudChoice button{display:block;width:100%;min-height:48px;margin:10px 0}
+#cloudChoice button:last-child{color:#9bdff6;background:#183754}
+#cloudChoice button:disabled{opacity:.65}
+#cloudChoice p{color:#bcd4ec}
+html.oxa-asleep *:not(#lbBoot),html.oxa-asleep *::before,html.oxa-asleep *::after{animation-play-state:paused!important}
+@media(max-height:450px){#net111{top:calc(env(safe-area-inset-top,0px) + 4px);max-width:58vw;font-size:11px;padding:4px 8px}}
+.dfl .sl .release111{font-size:12px;line-height:1.4;min-height:42px;max-width:100%;margin:4px auto 0;padding:4px 8px;border:1px solid #ffae8077;border-radius:12px;background:#401e2e;color:#ffdbbd;white-space:normal}

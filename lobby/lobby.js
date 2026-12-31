@@ -12,17 +12,17 @@ const LBG={
  df:{c:'232,62,146',cat:'party',n:'دفشة',e:'Dafsha',p:'1-8',d:'20 تحدي ثلاثي الأبعاد بخرائط من الأردن. كل جولة تحدي عشوائي، والنقاط حسب ترتيبك.',de:'20 3D challenges on maps from Jordan. A random one each round.',pub:'pubDF',room:()=>createDF(),solo:()=>dfPractice()},
  sn:{c:'240,130,32',cat:'party',n:'معلّم',e:'M3allem',p:'1-4',d:'من محل صغير لإمبراطورية مطاعم: استأجر محلك بعمّان، اطبخ وبيع بإيدك، ووظّف وتوسّع. لحالك أو شراكة أو حرب مطاعم.',de:'Rent a small shop in Amman, cook, sell, hire and grow it. Solo, partners or restaurant war.',go:()=>snOpen()},
  st:{c:'232,98,44',cat:'party',n:'محطة الصحراوي',e:'Desert Station',p:'1',d:'محطة وقود خربانة عالطريق الصحراوي: عبّي، حاسب، بيع بالبقالة، صلّح سيارات، وكبّرها. لعبة لحالها بتفتح بصفحتها، وبتشتغل بدون نت بعد أول مرة.',de:'Run a gas station on the Desert Highway: pump, sell, repair and grow. Opens on its own page and works offline after the first visit.',go:()=>{location.href='station/'}},
- pt:{c:'24,128,116',cat:'party',n:'تحت البترا',e:'Under Petra',p:'1',d:'انزل تحت الخزنة بسراجك: فخاخ، حراس حجر بيتحركوا لما ما تشوفهم، وكنوز نبطية. كل نزلة خريطة جديدة. لعبة لحالها بتفتح بصفحتها، وبتشتغل بدون نت بعد أول مرة.',de:'Go down under the Treasury with an oil lamp: traps, stone guards that move when unseen, and Nabataean treasure. New map every run. Opens on its own page and works offline after the first visit.',go:()=>{location.href='petra/'}},
+ pt:{c:'24,128,116',cat:'party',n:'ليلة البترا',e:'Petra Night',p:'1',d:'ليلة الحارس · امشِ بالسيق، افتح الخزنة واهرب من المقابر قبل ما يلحقك الحارس. وجّه السراج عليه حتى يتجمّد. مغامرة الكنوز موجودة كمان.',de:'Cross the Siq, open the Treasury and escape the tombs. Face the guardian with your lantern to freeze it. Includes treasure mode.',go:()=>{location.href='petra/'}},
  an:{c:'28,92,190',cat:'party',n:'ليل عمّان',e:'Amman Nights',p:'1',d:'مدينة مفتوحة بالليل: ٢٧ سباق ودرفت وسحبة عالدواوير ووسط البلد وعبدون، و٨ سيارات بتعدّلها قطعة قطعة. لعبة لحالها بتفتح بصفحتها، وبتشتغل بدون نت بعد أول مرة.',de:'An open city at night: 27 races, drifts and drags around the circles, downtown and Abdoun, with 8 cars to tune part by part. Opens on its own page and works offline after the first visit.',go:()=>{location.href='amman/'}},
  cold:{c:'60,130,230',cat:'trick',n:'القضايا الباردة',e:'Cold Cases',p:'1-8',d:'مشتبهون، استجواب، تفتيش، أدلة مضللة، واتهام واحد.',de:'Suspects, interviews, false leads and one accusation.',room:()=>o8ColdCreate(),solo:()=>o8ColdSolo(),soloT:['تحقيق لحالك','دفتر أدلة وتقييم','Solo investigation','Your own case notebook'],rp:'3-8'},
  hub:{c:'18,150,190',cat:'party fun quiz trick',n:'غرفة كل الألعاب',e:'All-games Room',p:'2-8',d:'غرفة وحدة وبدّل فيها بين الألعاب متى ما بدك. أصحابك بيضلوا معك.',de:'One room, switch between games any time. Your friends stay with you.',pub:'pubHUB',room:()=>createHub()}};
-const LBK=Object.keys(LBG),gN=k=>lbL==='en'?LBG[k].e:LBG[k].n,gD=k=>lbL==='en'?LBG[k].de:LBG[k].d;
+const LBK=Object.keys(LBG).filter(k=>k!=='hub'),gN=k=>lbL==='en'?LBG[k].e:LBG[k].n,gD=k=>lbL==='en'?LBG[k].de:LBG[k].d;
 const LI=(p,c='')=>`<svg class="lb-ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const LIC={play:'<path d="M7 4.500v15l13-7.500Z"/>',pp:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20v-1.500a6.500 6.500 0 0 1 13 0V20M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.200a6.500 6.500 0 0 1 3 5.300v.5"/>',grid:'<path d="M12 2.500l4 2.300v4.600l-4 2.300-4-2.300V4.800ZM7 12l4 2.300v4.600L7 21.200l-4-2.300v-4.600ZM17 12l4 2.300v4.600l-4 2.300-4-2.300v-4.600Z"/>',star:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8Z"/>',cup:'<path d="M7 3.500h10V9a5 5 0 0 1-10 0ZM7 5H3.500v2A3.500 3.500 0 0 0 7 10.500M17 5h3.500v2a3.500 3.500 0 0 1-3.500 3.500M12 14v3.500M8 20.500h8"/>',tgt:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.01" stroke-width="3"/>',med:'<circle cx="12" cy="14.500" r="6"/><path d="M8.500 9.500L5.500 3h13l-3 6.500M12 12v5"/>',up:'<path d="M5 13l7-7 7 7M5 20l7-7 7 7"/>',gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/>',x:'<path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/>',l:'<path d="M15 4l-8 8 8 8"/>',r:'<path d="M9 4l8 8-8 8"/>',bot:'<rect x="4.500" y="8" width="15" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2.500 12v3M21.500 12v3"/>',key:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>'};
 const lbCoin='<svg class="lb-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500" fill="#ffc22e"/><path d="M8.500 6h7l3.500 6-3.500 6h-7L5 12Z" fill="#a8650a"/><path d="M10 9h4l1.700 3-1.700 3h-4l-1.700-3Z" fill="#ffc22e"/></svg>';
 const lbNum=n=>`<span class="lb-n">${Number(n||0).toLocaleString('en-US')}</span>`,lbFr=(a,b)=>`<span class="lb-fr">${lbNum(a)} / ${lbNum(b)}</span>`,lbName=()=>($('playerName').value||'').trim(),lbR=k=>`--g:${LBG[k].c}`;
 const lbKey=g=>LBG[g]?g:g==='cold'?'cold':GAMES[g]?'jb':null;
-let lbG=localStorage.getItem('oxa_lb_g');if(!LBG[lbG])lbG=lbKey((ldS().hist||[]).slice(-1)[0]?.g)||'kd';
+let lbG=localStorage.getItem('oxa_lb_g');if(!LBK.includes(lbG))lbG=lbKey((ldS().hist||[]).slice(-1)[0]?.g)||'df';
 let lbOn=false,lbCat='all',lbTab='st',lbKs={};
 const lbHTML=(id,h)=>{if(lbKs[id]===h)return false;lbKs[id]=h;$(id).innerHTML=h;return true};
 /* ---- إعدادات ---- */
@@ -95,7 +95,7 @@ function cupFinish(d,c){
 function cupSwitch(raw,c){
  const g=c.done?'':cupGame(c);
  const d={...raw,cup10:c,players:{...raw.players},hub:1,state:'lobby',rd:0};
- for(const k of ['type','vt','kd','fl','fb','df','zf','coldOnly','answers','votes','skip','target','prompt','cold','cham','ord','gv','rx','tq','ti','sr','sc','stgAt','sAt','gs','gc','scn','pg','deadline','revealAt','showAt','sel','cat','mode','n','game','react'])delete d[k];
+ for(const k of ['type','vt','kd','fl','fb','df','zf','coldOnly','answers','votes','skip','target','prompt','cold','cham','ord','gv','rx','tq','ti','sr','sc','stgAt','sAt','gs','gc','scn','pg','deadline','revealAt','showAt','sel','cat','mode','n','game','react','pty'])delete d[k];
  if(g!=='jb')d.vt=g||'hub';
  if(g==='jb')Object.assign(d,{mode:'rand',game:'ending',n:3});
  else if(g){
@@ -104,7 +104,7 @@ function cupSwitch(raw,c){
   if(g==='df')d.df.n=3
  }
  for(const [id,p] of Object.entries(d.players)){
-  const v={...p,score:0,kv:3};for(const k of ['mv','zi','hv','pa','ready91'])delete v[k];d.players[id]=v
+  const v={...p,score:0,kv:3};for(const k of ['mv','zi','hv','pa','ready91','rdy'])delete v[k];d.players[id]=v
  }
  return d
 }
@@ -113,7 +113,7 @@ function cupMutation(raw,uid,action,expected,proposal){
  const c=raw.cup10,d=vtN({...raw});
  if((c?.id||'')!==expected.id||(c?.index||0)!==expected.index)return;
  if(action==='start'){
-  if(c||d.type!=='hub'||!proposal||JSON.stringify(cupMembers(d))!==JSON.stringify(proposal.ids)||Object.values(d.players).some(p=>p?.name&&p.off))return;
+  if(c||!ptWait(d)||!proposal||JSON.stringify(cupMembers(d))!==JSON.stringify(proposal.ids)||Object.values(d.players).some(p=>p?.name&&p.off))return;
   return cupSwitch(raw,proposal)
  }
  if(!c)return;
@@ -262,7 +262,6 @@ function crewDance(id){
 }
 window.lbPick=(k,dir)=>{if(!LBG[k]||k===lbG)return;const a=LBK.indexOf(lbG),b=LBK.indexOf(k);dir??=b>a?1:-1;lbG=k;try{localStorage.setItem('oxa_lb_g',k)}catch(e){}lbHome();const st=document.querySelector('#lbHome .ar-game');st.style.setProperty('--fx',(lbL==='en'?1:-1)*dir*70+'px');st.classList.add('go');lbFx('sel')};
 window.lbStep=n=>lbPick(LBK[(LBK.indexOf(lbG)+n+LBK.length)%LBK.length],n);
-window.lbPlay=()=>{const g=LBG[lbG];if(arnInv.size)return arnStart();if(g.go&&lbName())return lbRun(lbG,'go');lbOpen(lbG)};
 {const H=$('lbHome');let x0=null,y0=0,mv=false;H.addEventListener('pointerdown',e=>{if(!e.target.closest('.ar-game'))return;x0=e.clientX;y0=e.clientY;mv=false},{passive:true});
  H.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){mv=true;lbStep((dx<0)===(lbL==='en')?1:-1)}});H.addEventListener('pointercancel',()=>x0=null);
  H.addEventListener('click',e=>{if(mv){mv=false;e.stopPropagation();e.preventDefault()}},true);
@@ -275,10 +274,13 @@ let lbPK=null;const lbHowBack=()=>{const h=$('homeGames'),o=document.querySelect
 for(const d of[lbP,lbS]){d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{lbHowBack();d.innerHTML=''})}
 const lbStat=k=>{const s=ldS(),c=s.v3Career||{};if(k==='sn'){const b=+localStorage.getItem('m3_best')||0;return b?[[lbNum(b),`${lt('day')} (${lt('jd')})`]]:[]}
  if(k==='cold'){let o={};try{o=JSON.parse(localStorage.getItem('oxa8-cold-best')||'{}')}catch(e){}const n=Object.keys(o).length;return n?[[lbFr(n,CASES.length),lt('solved')]]:[]}
- if(k==='hub')return[];const L=Object.entries(c).filter(([g])=>lbKey(g)===k||(k==='jb'&&g==='cold')).map(x=>x[1]);if(!L.length)return[];const S=f=>L.reduce((a,x)=>a+(+x[f]||0),0);return[[lbNum(S('played')),lt('played')],[lbNum(S('wins')),lt('won')],[lbNum(Math.max(...L.map(x=>+x.best||0))),lt('best')]]};
+ if(k==='hub')return[];
+ if(k==='pt'||k==='st'){const rec=s.solo?.[k],night=Number(localStorage.oxa_night_time);return !rec?[]:[[rec.n,tx('محاولات مكتملة','Runs')],[rec.w,tx(k==='pt'?'نجاة':'أيام رابحة',k==='pt'?'Escapes':'Profitable days')],...(k==='pt'&&night?[[night,tx('أسرع هروب بالثواني','Best seconds')]]:[])]}
+ const L=Object.entries(c).filter(([g])=>lbKey(g)===k||(k==='jb'&&g==='cold')).map(x=>x[1]);if(!L.length)return[];const S=f=>L.reduce((a,x)=>a+(+x[f]||0),0);return[[lbNum(S('played')),lt('played')],[lbNum(S('wins')),lt('won')],[lbNum(Math.max(...L.map(x=>+x.best||0))),lt('best')]]};
 const lbMode=(k,m,ic,t,s,cls='')=>`<button type="button" class="${cls}" data-m="${m}" onclick="lbRun('${k}','${m}')">${LI(LIC[ic])}<span><b>${t}</b><small>${s}</small></span><u>${LI(LIC.play)}</u></button>`;
 window.lbOpen=k=>{const g=LBG[k];if(!g)return;if(lbP.open)lbP.close();lbPK=k;lbP.dir=lbDir();lbP.style.cssText=lbR(k);lbP.setAttribute('aria-label',gN(k));const st=lbStat(k),pb=g.pub&&$(g.pub),sT=g.soloT?(lbL==='en'?g.soloT.slice(2):g.soloT):[lt('solo'),lt('soloS')],en=lbL==='en';
- lbP.innerHTML=`<div class="hd"><button type="button" class="lb-x" aria-label="${lt('close')}" onclick="this.closest('dialog').close();">${LI(LIC.x)}</button><img alt="" src="${LBA[k]}"></div><div class="bd"><span class="lb-ch" style="--lbg:255,255,255">${LI(LIC.pp)}<span class="lb-n" dir="ltr">${g.p}</span></span><h2>${gN(k)}</h2><p>${gD(k)}</p>${st.length?`<div class="sts">${st.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')}</div>`:''}${lbName()?'':`<label class="lb-nm">${lt('name')}<input id="lbNm" maxlength="15" autocomplete="nickname" placeholder="${lt('nameP')}"></label><button type="button" class="oxGuest" onclick="oxGuest()">${tx('اختَر لي اسم ضيف','Suggest guest name')}</button>`}<div class="lb-md">${g.go?lbMode(k,'go','play',lt('play'),['st','pt','an'].includes(k)?(en?'Solo, saved on this device':'لحالك، والحفظ على جهازك'):en?'Solo, partners or war':'لحالك، شراكة، أو حرب مطاعم','m1'):''}${g.room?lbMode(k,'room','pp',lt('room')+(g.rp?` <span class="lb-n" dir="ltr" style="font-size:14px">${g.rp}</span>`:''),lt('roomS'),'m1'):''}${g.solo?lbMode(k,'solo',g.soloT?'med':'bot',...sT):''}${g.go?'':lbMode(k,'code','key',lt('code'),lt('codeS'))}</div>${pb?`<label class="lb-tg"><span>${lt('pub')}<small>${lt('pubS')}</small></span><input type="checkbox" role="switch" ${pb.checked?'checked':''} onchange="document.getElementById('${g.pub}').checked=this.checked"></label>`:''}<div id="lbHow"></div></div>`;
+ lbP.innerHTML=`<div class="hd"><button type="button" class="lb-x" aria-label="${lt('close')}" onclick="this.closest('dialog').close();">${LI(LIC.x)}</button><img alt="" src="${LBA[k]}"></div><div class="bd"><span class="lb-ch" style="--lbg:255,255,255">${LI(LIC.pp)}<span class="lb-n" dir="ltr">${g.p}</span></span><h2>${gN(k)}</h2><p>${gD(k)}</p>${st.length?`<div class="sts">${st.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')}</div>`:''}${lbName()?'':`<label class="lb-nm">${lt('name')}<input id="lbNm" maxlength="15" autocomplete="nickname" placeholder="${lt('nameP')}"></label><button type="button" class="oxGuest" onclick="oxGuest()">${tx('اختَر لي اسم ضيف','Suggest guest name')}</button>`}<div class="lb-md">${g.go?lbMode(k,'go','play',lt('play'),['st','pt','an'].includes(k)?(en?'Solo, saved on this device':'لحالك، والحفظ على جهازك'):en?'Solo, partners or war':'لحالك، شراكة، أو حرب مطاعم','m1'):''}${g.go?'':ptModes(k,g,sT)}</div>${pb&&!room?`<label class="lb-tg"><span>${lt('pub')}<small>${lt('pubS')}</small></span><input type="checkbox" role="switch" ${pb.checked?'checked':''} onchange="document.getElementById('${g.pub}').checked=this.checked"></label>`:''}<div id="lbHow"></div></div>`;
+ const lbBd=lbP.querySelector('.bd');if(lbBd){const i=document.createElement('div');i.className='active-fit';i.innerHTML=skFig(skIx(AV),44)+'<b>'+tx('شخصيتك · ','Playing as · ')+skName(skIx(AV))+'</b>';lbBd.querySelector('p')?.after(i)}
  if(g.how&&$('homeGames'))$('lbHow').append($('homeGames'));lbP.showModal();lbP.scrollTop=0;lbFx('open');lbP.querySelector(lbName()?'.m1':'#lbNm')?.focus({preventScroll:true,focusVisible:false})};
 // Direct entry. Only the existing joinRoom routine can write membership.
 const entry=document.createElement('dialog');
@@ -297,14 +299,7 @@ function suggestGuest(input){
  input.dispatchEvent(new Event('input',{bubbles:true}));
 }
 window.oxGuest=()=>{suggestGuest($('lbNm'));lbP.querySelector('.m1')?.focus()};
-function codeFrom(value){
- let v=value.trim();
- if(/^https?:/i.test(v)){
-  try{const link=new URL(v);if(link.origin!==location.origin||link.pathname!==location.pathname)return '';
-   v=link.searchParams.get('room')||''}catch{return ''}
- }
- return normalizeRoomCode(v)
-}
+const codeFrom=OxaRelay.code;
 window.oxEntryOpen=(initial='',draft='')=>{
  if(joiningRoom||room||entry.open)return;
  entry.dir=lbDir();
@@ -322,7 +317,7 @@ window.oxEntryOpen=(initial='',draft='')=>{
  </form>`;
  const pin=$('oxPin'),nick=$('oxNick'),note=$('oxNote'),form=entry.querySelector('form');
  nick.value=draft||lbName();pin.value=codeFrom(initial);
- pin.oninput=()=>{const n=codeFrom(pin.value);if(/^\d{0,4}$/.test(n))pin.value=n;note.textContent=''};
+ pin.oninput=()=>{const n=codeFrom(pin.value);if(n&&/^\d{0,4}$/.test(n))pin.value=n;note.textContent=''};
  $('oxRandom').onclick=()=>{suggestGuest(nick);note.textContent='';(pin.value?$('oxSubmit'):pin).focus()};
  $('oxPublic').onclick=()=>{if(nick.value.trim())saveNickname(nick.value);entry.close();arcGo('arcJoin',true)};
  entry.querySelector('.oxClose').onclick=()=>entry.close();
@@ -367,7 +362,7 @@ window.oxFit=()=>{
 
 function lbTake(){const i=$('lbNm');if(!i)return true;const v=i.value.trim();if(!v){i.closest('label').classList.remove('er');void i.offsetWidth;i.closest('label').classList.add('er');i.focus();return false}const p=$('playerName');p.value=v;try{localStorage.setItem('jb_name',v)}catch(e){}p.dispatchEvent(new Event('input',{bubbles:true}));p.dispatchEvent(new Event('change',{bubbles:true}));return true}
 function lbSplash(k){if(!lbMotion())return;document.getElementById('lbGo')?.remove();const o=document.createElement('div');o.id='lbGo';o.setAttribute('aria-hidden','true');o.style.cssText=lbR(k);o.innerHTML=`<img alt="" src="${LBA[k]}">`;document.body.append(o);setTimeout(()=>o.remove(),870)}
-window.lbRun=(k,m)=>{const g=LBG[k];if(!g)return;const draft=$('lbNm')?.value;if(m!=='code'&&!lbTake())return;if(lbP.open)lbP.close();if(k!==lbG){lbG=k;try{localStorage.setItem('oxa_lb_g',k)}catch(e){}lbHome()}if(m==='code')return oxEntryOpen('',draft);lbFx('go');lbSplash(k);return g[m]()};
+window.lbRun=(k,m)=>{const g=LBG[k];if(!g)return;const draft=$('lbNm')?.value;if(m!=='code'&&!lbTake())return;if(lbP.open)lbP.close();if(k!==lbG){lbG=k;try{localStorage.setItem('oxa_lb_g',k)}catch(e){}lbHome()}if(m==='code')return oxEntryOpen('',draft);if((m==='solo'||k==='sn')&&room)return ptOut(()=>lbRun(k,m));if(!g[m])return ptMode(k,m);lbFx('go');lbSplash(k);return g[m]()};
 /* ---- الإعدادات ---- */
 window.lbSet=()=>{lbS.dir=lbDir();lbS.setAttribute('aria-label',lt('set'));const tg=(id,t,s,on)=>`<label class="lb-tg"><span>${lt(t)}${s?`<small>${lt(s)}</small>`:''}</span><input type="checkbox" role="switch" data-s="${id}" ${on?'checked':''}></label>`;
  lbS.innerHTML=`<button type="button" class="lb-x" aria-label="${lt('close')}" onclick="this.closest('dialog').close()">${LI(LIC.x)}</button><h2>${lt('set')}</h2>${tg('snd','snd','sndS',!mute)}${tg('mus','mus','',!window.__oxaNoMusic)}${tg('fx','fxs','fxsS',localStorage.getItem('oxa_fx')!=='0')}${document.fullscreenEnabled?tg('full','full','',!!document.fullscreenElement):''}<div class="lb-tg" style="cursor:default;border-top:1px solid #123a52"><span>${lt('lang')}<small>${lt('langS')}</small></span><div class="lng"><button type="button" class="${lbL==='ar'?'on':''}" onclick="lbLang('ar')">عربي</button><button type="button" class="${lbL==='en'?'on':''}" onclick="lbLang('en')">English</button></div></div>`;if(!lbS.open){lbS.showModal();lbFx('open')}};

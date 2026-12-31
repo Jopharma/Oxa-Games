@@ -38,13 +38,14 @@ const SKDB={
 49:['ملكة القلوب','Queen of Hearts',5,25000,'shop','كلمتها آخر كلمة بالطاولة.'],
 50:['الساموراي','The Samurai',5,0,'mfl','ضربة وحدة قبل ما تدق الساعة.'],
 51:['الكريستال','Crystal',4,13000,'shop','صخر من برّا، وضو من جوّا.']};
+SKDB[33][4]='mpt';SKDB[33][3]=0;SKDB[48][4]='mst';SKDB[48][3]=0;
 const SKK=Object.keys(SKDB).map(Number),skNo=id=>/^sk\d+$/.test(id||'')?+id.slice(2):0;
 const SKC=['','#19d9ef','#35d07f','#3f9bff','#a56bff','#ffb72e'];
 const skOwn=(n,s=ldS())=>n<16||arrOf(s.own).includes('sk'+n);
 const skIx=a=>{const n=Number(a?.[5])||0;return n<16?((n%8)+8)%8:SKA[n]?n:0};
 const skName=n=>n<16?(lbL==='en'?SKBE:SKB)[n%8]:SKDB[n][lbL==='en'?1:0];
 /* مقعد بغرف الانتظار: السكين واقف وصورته بالزاوية */
-function skSeat(p,s){return `<span class="skw">${crewFigure(p?.av,s)}<span class="n-av">${GAV(p||{},34)}</span></span>`}
+function skSeat(p,s){return `<span class="skw">${crewFigure(p?.av,s)}<span class="n-av">${SK3(p||{},34)}</span></span>`}
 function crewFigure(a,size,cls=''){return `<span class="skf ${cls}" ${size?`style="--s:${size}px"`:''} aria-hidden="true"><img alt="" src="${SKA[skIx(a)]}" draggable="false" decoding="async"></span>`}
 const skFig=(n,size,cls)=>crewFigure([0,0,0,0,0,n,0,0],size,cls);
 for(const n of SKK)O5ITEM['sk'+n]={id:'sk'+n,type:'cr',name:SKDB[n][0],price:SKDB[n][3],color:SKC[SKDB[n][2]],rare:SKDB[n][2],src:SKDB[n][4]==='shop'?'':SKDB[n][4],sk:n};
@@ -52,8 +53,11 @@ window.skWear=n=>{if(!SKA[n]||!skOwn(n))return;AV[5]=n;avEd();const s=ldS();s.eq
 /* مظهر محفوظ ما عاد إلك (مثلاً بعد مسح الحساب) بيرجع لبدلة مجانية */
 const skFix=()=>{const s=ldS(),e=skNo(s.eq?.cr);if(AV[5]>15&&!skOwn(AV[5],s))AV[5]%=8;else if(e&&AV[5]<16&&skOwn(e,s)&&!localStorage.getItem('jb_skset')){AV[5]=e;localStorage.setItem('jb_av',JSON.stringify(AV))}try{localStorage.setItem('jb_skset','1')}catch(e){}};
 /* ===== إتقان الألعاب: من أرقامك الحقيقية من أول يوم لعبت ===== */
-const mstC=(s,k,f)=>{if(k==='cold'){let o={};try{o=JSON.parse(localStorage.getItem('oxa8-cold-best')||'{}')}catch(e){}return Math.max(Object.keys(o).length,s.solved||0)}if(k==='sn')return s.m3d||0;return Object.entries(s.v3Career||{}).filter(([g])=>g!=='cold'&&lbKey(g)===k).reduce((a,[,x])=>a+(+x[f]||0),0)};
+const mstC=(s,k,f)=>{if(k==='cold'){let o={};try{o=JSON.parse(localStorage.getItem('oxa8-cold-best')||'{}')}catch(e){}return Math.max(Object.keys(o).length,s.solved||0)}if(k==='sn')return s.m3d||0;const solo=s.solo?.[k]?.[f==='wins'?'w':'n']||0;
+ if(k==='pt'||k==='st')return solo;return solo+Object.entries(s.v3Career||{}).filter(([g])=>g!=='cold'&&lbKey(g)===k).reduce((a,[,x])=>a+(+x[f]||0),0)};
 const mP=n=>['played',n],mW=n=>['wins',n],MST={
+ pt:[[mW(2),RW.c(100)],[mW(5),RW.x(200)],[mW(10),RW.c(250)],[mW(16),RW.x(400)],[mW(25),RW.i('sk33')]],
+ st:[[mP(3),RW.c(100)],[mP(7),RW.x(200)],[mP(14),RW.c(250)],[mP(22),RW.x(400)],[mP(35),RW.i('sk48')]],
  kd:[[mP(3),RW.c(150)],[mP(8),RW.x(250)],[mW(3),RW.c(300)],[mP(20),RW.c(400)],[mW(8),RW.i('sk26')]],
  jb:[[mP(5),RW.c(150)],[mP(20),RW.x(250)],[mW(3),RW.c(300)],[mP(50),RW.c(400)],[mW(12),RW.i('sk43')]],
  fl:[[mP(3),RW.c(150)],[mP(8),RW.x(250)],[mW(3),RW.c(300)],[mP(25),RW.c(400)],[mW(10),RW.i('sk50')]],
@@ -63,9 +67,9 @@ const mP=n=>['played',n],mW=n=>['wins',n],MST={
  cold:[[mP(1),RW.c(150)],[mP(3),RW.x(250)],[mP(6),RW.c(300)],[mP(10),RW.c(400)],[mP(15),RW.i('sk19')]]};
 const mstG=s=>s.mst=s.mst||{},mstV=(s,k,i)=>Math.min(MST[k][i][0][1],mstC(s,k,MST[k][i][0][0])),mstOk=(s,k,i)=>mstV(s,k,i)>=MST[k][i][0][1],mstHas=(s,k,i)=>arrOf(mstG(s)[k]).includes(i+1);
 const mstReady=s=>Object.keys(MST).flatMap(k=>MST[k].map((_,i)=>[k,i])).filter(([k,i])=>mstOk(s,k,i)&&!mstHas(s,k,i));
-const mstT=(k,i)=>{const [f,n]=MST[k][i][0];return k==='cold'?tx(`احلّ ${n} قضايا`,`Solve ${n} cases`):k==='sn'?tx(n===1?'خلّص أول يوم':`خلّص ${n} أيام`,`Finish ${n} days`):f==='wins'?tx(`اربح ${n} مرات`,`Win ${n} times`):tx(`العب ${n} مرات`,`Play ${n} times`)};
+const mstT=(k,i)=>{const [f,n]=MST[k][i][0];return k==='pt'?tx(`انجُ ${n} مرّات`,`Escape ${n} times`):k==='st'?tx(`أيام خدمة · ${n}`,`Service days · ${n}`):k==='cold'?tx(`احلّ ${n} قضايا`,`Solve ${n} cases`):k==='sn'?tx(n===1?'خلّص أول يوم':`خلّص ${n} أيام`,`Finish ${n} days`):f==='wins'?tx(`اربح ${n} مرات`,`Win ${n} times`):tx(`العب ${n} مرات`,`Play ${n} times`)};
 /* ===== مهام الموسم: قائمة طويلة بتضل لآخر الموسم ===== */
-const SQ=[['r',25,'العب 25 جولة',250,100],['w',5,'اربح 5 مرات',300,100],['rm',10,'العب 10 مرات مع أصحابك',350,150],['pd',5,'العب دفشة 5 مرات',250,100],['pk',5,'العب مملكة المعلومات 5 مرات',250,100],['pf',5,'العب ساعة الحسم 5 مرات',250,100],['pb',5,'العب رقم 1 خمس مرات',250,100],['sv',4,'احلّ 4 قضايا باردة',300,100],['sd',5,'خلّص 5 أيام بمعلّم',300,100],['f',6,'كمّل 6 جلسات من ألعاب الجمعة',300,100],['w',20,'اربح 20 مرة',700,250],['r',120,'العب 120 جولة',800,300]];
+const SQ=[['r',25,'العب 25 جولة',250,100],['w',5,'اربح 5 مرات',300,100],['rm',10,'العب 10 مرات مع أصحابك',350,150],['pd',5,'العب دفشة 5 مرات',250,100],['pk',5,'العب مملكة المعلومات 5 مرات',250,100],['pf',5,'العب ساعة الحسم 5 مرات',250,100],['pb',5,'العب رقم 1 خمس مرات',250,100],['sv',4,'احلّ 4 قضايا باردة',300,100],['sd',5,'خلّص 5 أيام بمعلّم',300,100],['f',6,'كمّل 6 جلسات من ألعاب الجمعة',300,100],['w',20,'اربح 20 مرة',700,250],['r',120,'العب 120 جولة',800,300],['pn',3,'انجُ من البترا 3 مرات',450,160],['sh',5,'كمّل 5 أيام بالمحطة مع زبائن',400,150],['solo',12,'كمّل 12 لعبة فردية',350,120]];
 window.snBase=(s,old)=>{const q=snOf(s);if(!q.qb)q.qb=Object.fromEntries(Object.keys(MET).map(m=>[m,MET[m](old)]))};
 const sqV=(s,i)=>{const [t,n]=SQ[i],b=snOf(s).qb;return b?Math.min(n,Math.max(0,MET[t](s)-(b[t]??MET[t](s)))):0},sqHas=(s,i)=>arrOf(snOf(s).qc).includes(i),sqReady=s=>SQ.map((_,i)=>i).filter(i=>sqV(s,i)>=SQ[i][1]&&!sqHas(s,i));
 /* ===== هدية اليوم: 7 أيام بتعيد نفسها، واليوم اللي بتغيبه ما بيضيّع دورك ===== */

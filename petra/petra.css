@@ -39,3 +39,32 @@
 .ld{position:absolute;inset:0;background:#170a09;display:grid;place-items:center;text-align:center;z-index:20}.ld i{display:block;width:240px;height:7px;background:#000;margin:12px auto}.ld u{display:block;height:100%;width:0;background:var(--y)}.ld .b{margin-top:12px}
 @media(max-width:520px){.bx{padding:12px 14px 14px}.gr{grid-template-columns:1fr}.mm{width:92px;height:92px}.fl{top:calc(14px + var(--a));left:46%}.ol b{width:104px}.hp svg{width:23px;height:23px}.dl{gap:8px}.dc{width:88px;height:88px}.dd button{width:84px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+#night{--a1:max(12px,env(safe-area-inset-top));--b1:max(20px,env(safe-area-inset-bottom));position:absolute;inset:0;z-index:7;color:#ffe5bb;touch-action:none;user-select:none;background:radial-gradient(ellipse at 50% 47%,transparent 35%,rgba(8,3,5,.46) 94%),radial-gradient(ellipse,transparent 60%,rgba(165,20,5,var(--fear,0)));font-weight:700}
+#night[hidden],#night [hidden]{display:none!important}
+#night button{font:inherit;color:inherit;border:1px solid #ffdd9f4a;background:#180f12d1;border-radius:15px;padding:9px 14px;min-height:47px;touch-action:none}
+#night button:active{background:#794634}
+#night .n-top{position:absolute;top:var(--a1);display:flex;align-items:center;justify-content:space-between;gap:10px;inset-inline:max(15px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-left));direction:ltr}
+#night .n-top img{width:48px;height:48px;object-fit:contain;background:#1e1214b3;border:1px solid #efc49377;border-radius:14px}
+.n-goal{direction:rtl;background:#100a0cc9;border-top:1px solid #ffd1957d;padding:7px 16px;text-align:center;border-radius:4px 4px 16px 16px}
+.n-goal strong,.n-goal small{display:block;line-height:1.4;color:#fff0d4}
+.n-goal small{color:#f3c184;font-size:14px}
+.n-hint{position:absolute;left:50%;width:max-content;max-width:87%;text-align:center;transform:translateX(-50%);bottom:calc(var(--b1) + 135px);padding:7px 14px;background:#0e0909cb;border:1px solid #f0cc973b;border-radius:12px;font-size:15px}
+.n-hint:empty{display:none}
+.n-joy{position:absolute;bottom:calc(var(--b1) + 11px);left:calc(24px + env(safe-area-inset-left));width:98px;height:98px;border:2px solid #ffdeac66;background:#160d1040;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.n-joy i{width:43%;height:43%;border-radius:50%;background:#ffe8bf80}.n-joy.moving i{background:#ffe8bfcb}
+.n-acts{display:grid;grid-template-columns:1fr 1fr;width:172px;position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:var(--b1);gap:8px;text-align:center}
+#night .n-acts button{font-size:15px;line-height:1.45;padding:9px 8px}
+.n-acts i{display:block;margin-top:4px;height:3px;background:#f9c474;border-radius:4px}
+.n-acts button.unlit i{background:#a2b9c7}.n-acts button[data-n=run] i{background:#b6eac9}
+#night .n-acts button[data-n=use],#night .n-card button:first-of-type{background:#f6c680;color:#2b1a12;grid-column:1/-1}
+#night .n-acts button:disabled{opacity:.46}
+.n-target{position:absolute;left:calc(50% - 7px);top:calc(var(--a1) + 69px);height:17px;width:14px;background:#ffcc82;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%);filter:drop-shadow(0 0 5px #241107)}
+.n-card{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:#080408ba;overflow:auto}
+.n-card>div{padding:20px;display:grid;gap:12px;border:1px solid #e2a75e69;border-radius:24px;background:#231418f2;width:min(370px,96%);text-align:center}
+.n-card p{font-size:16px;line-height:1.75;color:#f1d9c2}.n-card h2{font:700 38px "Aref Ruqaa",serif}
+#pt .tt .mb.night-go{background:linear-gradient(105deg,#421a1b,#7d2927);border:1px solid #df966a;color:#ffe8be;min-height:58px}
+#pt .tt .mb.night-go small{color:#ffcb9d}
+#pt .tt footer{flex-wrap:wrap}
+@media(max-height:500px){.n-hint{bottom:14px;max-width:41%;font-size:13px}.n-joy{height:77px;width:77px}.n-acts{width:147px}.n-acts button{min-height:41px!important}.n-card>div{gap:6px;padding:12px}.n-card p{font-size:14px}.n-card h2{font-size:26px}}
+#night .n-top small{direction:rtl;display:block}

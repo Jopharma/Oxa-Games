@@ -7,7 +7,30 @@ const SCL={rock:9,strata:22,sand:7,ashlar:4.4,plaster:6,wood:2.6,gravel:5,mosaic
 const seg=r=>U.subarray(B0+r[0],B0+r[0]+r[1]);
 const pic=async r=>createImageBitmap(new Blob([seg(r)],{type:'image/webp'}));
 /* الملف فيه ارتفاعات حقيقية + صور قمر صناعي + خامات */
-const load=(k3)=>ld||(ld=(async()=>{try{K=k3;T=await K.load();const r=await fetch(BASE+'dfmaps.bin?v='+VER);if(!r.ok)throw Error('dfmaps.bin '+r.status);U=new Uint8Array(await r.arrayBuffer());const n=new DataView(U.buffer).getUint32(0,true);HD=JSON.parse(new TextDecoder().decode(U.subarray(4,4+n)));B0=4+n;
+async function streamMap(response){
+ const total=2820136,reader=response.body?.getReader?.();
+ if(!reader)return new Uint8Array(await response.arrayBuffer());
+ const bytes=new Uint8Array(total);
+ let pos=0,prev=-1;
+ try{
+  for(;;){
+   const {value,done}=await reader.read();if(done)break;
+   if(pos+value.length>total)throw Error('Unexpected terrain file');
+   bytes.set(value,pos);pos+=value.length;
+   const pct=Math.floor(pos*100/total);
+   if(prev===pct)continue;prev=pct;
+   const panel=document.querySelector('#dfg .df-ld');
+   if(panel){
+    if(!panel.querySelector('.prep111'))panel.insertAdjacentHTML('beforeend','<div class="prep111"><progress max="100" aria-label="خرائط دفشة"></progress><span role="status"></span></div>');
+    panel.querySelector('progress').value=pct;
+    panel.querySelector('.prep111 span').textContent=pct===100?'تجهيز الساحة…':'تحميل خرائط دفشة  '+pct+'٪'
+   }
+  }
+  if(pos!==total)throw Error('Incomplete terrain file');
+  return bytes
+ }finally{reader.releaseLock()}
+}
+const load=(k3)=>ld||(ld=(async()=>{try{K=k3;T=await K.load();const r=await fetch(BASE+'dfmaps.bin?v='+VER);if(!r.ok)throw Error('dfmaps.bin '+r.status);U=await streamMap(r);const n=new DataView(U.buffer).getUint32(0,true);HD=JSON.parse(new TextDecoder().decode(U.subarray(4,4+n)));B0=4+n;
  const w=K.low()?256:512,D=new Uint8Array(w*w*4*16),c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d',{willReadFrequently:true});for(let i=0;i<16;i++){const b=await pic(HD.t[i]);x.drawImage(b,0,0,w,w);b.close?.();const src=x.getImageData(0,0,w,w).data;{let m=0;for(let q=0;q<src.length;q+=16)m+=src[q]*.3+src[q+1]*.55+src[q+2]*.15;m/=src.length/16;const g=150/m,kk=[.8,.85,1,.8,.4,.8,.8,1,1,1,.8,.7,1,.6,1,.8][i];for(let q=0;q<src.length;q++)if(q%4<3)src[q]=Math.min(255,150+(src[q]*g-150)*kk)}for(let y=0;y<w;y++)D.set(src.subarray(y*w*4,(y+1)*w*4),i*w*w*4+(w-1-y)*w*4)}
  HD.D=D;HD.w=w;return true}catch(e){ld=null;U=HD=null;throw e}})());
 /* نفس الخامات بينعمل منها نسخة لكل شاشة رسم */

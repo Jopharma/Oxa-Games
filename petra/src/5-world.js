@@ -69,7 +69,7 @@ function World(el,o={}){T=K.T;A.init(o.q??2);const W={q:o.q??2,rs:1,t:0,sh:0};
  const pf=[],puff=(x,y,z,n,s=1,c='#c79a72')=>{for(let i=0;i<n;i++){const m=pf.find(p=>p.l<=0)||(pf.length<26?(()=>{const q=new T.Sprite(new T.SpriteMaterial({map:mats.pfT??=K.tex(64,64,x=>{const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}),transparent:true,depthWrite:false}));sc.add(q);const p={m:q,l:0};pf.push(p);return p})():pf[i%26]);m.l=m.T=1+Math.random()*.9;m.m.position.set(x+(Math.random()-.5)*s,y+Math.random()*.4*s,z+(Math.random()-.5)*s);m.s=s*(.5+Math.random()*.6);m.vy=.15+Math.random()*.4;m.m.material.color.set(c).multiplyScalar(.24)}};
  /* ============ إيد وسراج ============ */
  const vm=new T.Group();cam.add(vm);let vh=null,lan=null,rock3=null,thr=0;
- function hands(){const g=new T.Group(),b=mk(),br='#6e5020';b.add(G.cyl(.05,.058,.018,20),br,{p:[0,-.085,0],u:'m'});b.add(G.cyl(.058,.045,.014,20),br,{p:[0,.052,0],u:'m'});b.add(G.lat([[.045,0],[.03,.03],[.012,.045],[.001,.05]],20),br,{p:[0,.058,0],u:'m'});for(let i=0;i<6;i++){const t=i/6*TAU;b.add(G.cyl(.0032,.0032,.135,6),br,{p:[Math.cos(t)*.047,-.015,Math.sin(t)*.047],u:'m'})}b.add(G.tor(.03,.004,8,22),br,{p:[0,.13,0],u:'m'});b.add(G.lat([[.001,0],[.03,0],[.034,.015],[.014,.03],[.001,.03]],16),'#7a4a2a',{p:[0,-.076,0]});const m=b.group(0);g.add(m);const f=A.flame(.052,.1);f.position.y=-.05;f.renderOrder=8;const s=A.gl('#ffa040',.3,.4);s.position.y=-.005;g.add(f,s);g.f=f;g.s=s;const gm=mesh(G.cyl(.043,.043,.125,20,true),new T.MeshStandardMaterial({color:'#ffcf90',transparent:true,opacity:.1,roughness:.1,depthWrite:false,emissive:'#ff9030',emissiveIntensity:.25}),0);gm.position.y=-.015;g.add(gm);lan=g;vm.add(g);if(M3H.ok){vh=M3H.arms({lk:5,cfg:{f:false,top:'leather',hs:'short',bd:0,tc:'#4a3022',age:.3}});M3H.hold(vh,0);vh.B[3].scale.setScalar(.001);const m0=M3H.mat,m1=m0.clone();m1.onBeforeCompile=m0.onBeforeCompile;m1.customProgramCacheKey=m0.customProgramCacheKey;m1.color.setScalar(.085);m1.envMapIntensity=.05;vh.m.material=m1;vm.add(vh.g)}vm.traverse(q=>{q.castShadow=false;q.frustumCulled=false})}
+ function hands(){const g=new T.Group(),b=mk(),br='#6e5020';b.add(G.cyl(.05,.058,.018,20),br,{p:[0,-.085,0],u:'m'});b.add(G.cyl(.058,.045,.014,20),br,{p:[0,.052,0],u:'m'});b.add(G.lat([[.045,0],[.03,.03],[.012,.045],[.001,.05]],20),br,{p:[0,.058,0],u:'m'});for(let i=0;i<6;i++){const t=i/6*TAU;b.add(G.cyl(.0032,.0032,.135,6),br,{p:[Math.cos(t)*.047,-.015,Math.sin(t)*.047],u:'m'})}b.add(G.tor(.03,.004,8,22),br,{p:[0,.13,0],u:'m'});b.add(G.lat([[.001,0],[.03,0],[.034,.015],[.014,.03],[.001,.03]],16),'#7a4a2a',{p:[0,-.076,0]});const m=b.group(0);g.add(m);const f=A.flame(.052,.1);f.position.y=-.05;f.renderOrder=8;const s=A.gl('#ffa040',.3,.4);s.position.y=-.005;g.add(f,s);g.f=f;g.s=s;const gm=mesh(G.cyl(.043,.043,.125,20,true),new T.MeshStandardMaterial({color:'#ffcf90',transparent:true,opacity:.1,roughness:.1,depthWrite:false,emissive:'#ff9030',emissiveIntensity:.25}),0);gm.position.y=-.015;g.add(gm);lan=g;vm.add(g);if(M3H.ok){vh=M3H.arms(OxaLook.dress({lk:5,cfg:{f:false,top:'leather',hs:'short',bd:0,tc:'#4a3022',age:.3}}));M3H.hold(vh,0);vh.B[3].scale.setScalar(.001);const m0=M3H.mat,m1=m0.clone();m1.onBeforeCompile=m0.onBeforeCompile;m1.customProgramCacheKey=m0.customProgramCacheKey;m1.color.setScalar(.118);m1.envMapIntensity=.05;vh.m.material=m1;vm.add(vh.g)}vm.traverse(q=>{q.castShadow=false;q.frustumCulled=false})}
  hands();W.lan=lan;W.vh=vh;W.gp=[0,-.085,.03];W.gr=[0,-1.4,0];W.lo=[.05,-.14,.04];W.vp=[-.33,-.09,-.6];
  /* ============ ساحة الخزنة بالليل ============ */
  function campB(){camp=new T.Group();sc.add(camp);const m=A.rock('khz',['#c9775a','#d08a68','#c06c50','#d89a78','#c87f5e','#b8664c'],{pale:.05}),wm=A.rock('siq',D.TH[0].r,{});const b=mk(),q=(w,h,d,x,y,z,g=.12)=>b.add(G.rb(w,h,d,.05),'#fff',{p:[x,y,z],g}),SG=W.q>0?28:14,colm=(x,y,h,r,z)=>{q(r*2.7,r*.5,r*2.7,x,y+r*.25,z);b.add(G.cyl(r*.9,r,h-r*2.7,SG),'#fff',{p:[x,y+r*.5+(h-r*2.7)/2,z],g:.1});const cy=y+h-r*2.2;b.add(G.tor(r*1.0,r*.09,8,SG),'#fff',{p:[x,cy,z],r:[PI/2,0,0]});b.add(G.lat([[r*.95,0],[r,.3*r],[r*1.35,1.1*r],[r*1.5,1.5*r]],SG),'#fff',{p:[x,cy,z],g:.4});for(let i=0;i<8;i++){const a=i/8*TAU;b.add(G.cone(r*.22,r*.8,6),'#fff',{p:[x+Math.cos(a)*r*1.05,cy+r*.55,z+Math.sin(a)*r*1.05],r:[Math.sin(a)*-.35,0,Math.cos(a)*.35]})}q(r*3,r*.42,r*3,x,cy+r*1.75,z)};
@@ -87,6 +87,30 @@ function World(el,o={}){T=K.T;A.init(o.q??2);const W={q:o.q??2,rs:1,t:0,sh:0};
  W.camp=(mode=0)=>{free();if(!camp)campB();camp.visible=true;S=null;L=null;sc.background=new T.Color('#0a0f1e');sc.fog.color.set('#160d12');sc.fog.density=.009;hem.color.set('#50608a');hem.groundColor.set('#6a3a20');hem.intensity=.9;vm.visible=false;if(mo)mo.visible=false;W.t=0};
  W.campV=(t,k)=>{const nr=cam.aspect<.8;cam.fov=nr?64:50;cam.updateProjectionMatrix();const s=Math.sin(t*.07);cam.position.set(s*.5,1.9+Math.sin(t*.11)*.15,k===1?2:6.5-ss(0,1,(1-Math.cos(t*.05))/2)*4);cam.rotation.set(nr?.27:.24,s*.02,0);lamp.position.set(0,2,-9);lt.position.set(0,17,-30);lamp.intensity=900;lamp.distance=60;lamp.angle=.95;lamp.penumbra=1;lamp.color.set('#ff9a50');lamp.decay=1.35;lp.position.set(0,1.4,4);lp.intensity=16+Math.sin(t*9)*1;lp.distance=16;PL.forEach((l,i)=>{l.position.set([-6,6,0][i],1.6,[-21,-21,-4][i]);l.intensity=[60,60,26][i]*(1+Math.sin(t*(7+i*2)+i)*.05);l.distance=22});day.intensity=0;dyn.day=0};
  function free(){if(!lv)return;for(const H of W.gpool||[])H?.g.removeFromParent();sc.remove(lv);lv.traverse(q=>{if(q.isSprite||q.userData.keep)return;if(q.geometry&&q.geometry!==hg&&![0,1,2].some(i=>A.jarG(i)===q.geometry))q.geometry.dispose()});lv=null;for(const p of pg)p.l=0;for(const p of pf){p.l=0;p.m.visible=false}}
+ W.night=(p,t,bob,lit,inside,danger,target,gate,fov)=>{
+  camp.visible=!inside;
+  const portrait=cam.aspect<.81;
+  const f=cl(fov+(portrait?9:0),55,92);
+  if(cam.fov!==f){cam.fov=f;cam.updateProjectionMatrix()}
+  cam.position.set(p.x,1.615+.032*Math.sin(bob*2),p.z);
+  cam.rotation.set(p.pit,p.yaw,Math.sin(bob)*.009,'YXZ');
+  const glow=lit?(1+.028*Math.sin(t*18)+.035*Math.sin(t*7.72)-danger*.16):.035;
+  sc.fog.density=inside?.079:.023;sc.fog.color.set(inside?'#150f15':'#13172a');sc.background.copy(sc.fog.color);
+  hem.intensity=inside?.65:1.14;hem.color.set('#798cb7');hem.groundColor.set('#4e2633');
+  lamp.position.copy(cam.position);cam.getWorldDirection(XV);lt.position.copy(cam.position).addScaledVector(XV,6);lt.position.y-=.68;
+  lamp.angle=.82;lamp.color.set('#ffc585');lamp.decay=1.42;lamp.penumbra=.83;lamp.distance=21;lamp.intensity=glow*42;
+  lp.position.copy(cam.position);lp.position.y-=.24;lp.distance=8;lp.intensity=glow*3.4+.36;
+  PL.forEach((l,i)=>{
+   if(i===0){l.position.set(target.x,1.48,target.z);l.intensity=4+Math.sin(t*2);l.distance=6;l.color.set(gate?'#6ddedc':'#ff913b')}
+   else if(!inside){l.position.set(i===1?0:-6,i===1?9:2,i===1?-16:-18);l.color.set(i===1?'#ff9e6c':'#ee602b');l.intensity=i===1?226:32;l.distance=33}
+   else{l.position.set(i===1?0:-12,2.8,i===1?-13:2);l.intensity=15;l.distance=10;l.color.set('#7b9dce')}
+  });
+  vm.visible=true;vm.position.set(portrait?.055:-.21,-.12+Math.sin(bob*2)*.012,-.59);
+  vm.rotation.set(.03,0,Math.sin(bob)*.035);
+  if(vh){vh.B[14].rotation.set(...W.gr);vm.updateMatrixWorld(true);XV.set(...W.gp);vh.B[14].localToWorld(XV);vm.worldToLocal(XV);lan.position.copy(XV);lan.position.x+=W.lo[0];lan.position.y+=W.lo[1];lan.position.z+=W.lo[2]}
+  lan.f.visible=lan.s.visible=lit;lan.s.material.opacity=.28*glow;A.flM().uniforms.t.value=t;
+ };
+ W.endNight=()=>{PL.forEach(l=>l.color.set('#ff8a3a'));vm.visible=false;lan.f.visible=lan.s.visible=true};
  W.level=level;W.free=free;W.pedAdd=pedAdd;
  /* ============ كل لقطة ============ */
  let bob=0,fall=0,vy=0,shk=0,upK=0,lkx=0,lky=0,py=0,pp=0;
