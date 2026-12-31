@@ -30,8 +30,9 @@ void dfm(inout vec3 p,inout vec3 n){float k=floor(mod(aD.w*255.+.5,16.)),y=p.y;
  float h=smoothstep(.55,1.9,p.y);p.x+=.022*sin(uT*.93)*h;rt(p.zx,uTw*h);vec3 v=vec3(0.,.8,0.);vec3 d=p-v;rt(d.yz,uBow*h);rt(n.yz,uBow*h);p=v+d;}`;
 const FH=`uniform float uT,uRv,uGy;uniform vec3 uRm,uRc;varying vec4 vC4,vD4;varying float vHy;`;
 const NEU=`vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure;float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<.76)return c;float d=.24,n=1.-d*d/(p+d-.76);c*=n/p;float g=1.-1./(.15*(p-n)+1.);return mix(c,vec3(n),g);}`;
-function mats(U){const hook=(m,dep)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VH);
-  if(dep)s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position;vec3 nn=vec3(0.,1.,0.);dfm(transformed,nn);vHy=position.y;vC4=aC;vD4=aD;');
+/* still: أغراض ثابتة بدون تنفّس ولا رمش */
+function mats(U,still){const hook=(m,dep)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VH);
+  if(still)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(normal.xyz);').replace('#include <begin_vertex>','vec3 transformed=position;vHy=-9.;vC4=aC;vD4=aD;');else if(dep)s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position;vec3 nn=vec3(0.,1.,0.);dfm(transformed,nn);vHy=position.y;vC4=aC;vD4=aD;');
   else s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normal.xyz;vec3 tP=position;dfm(tP,objectNormal);objectNormal=normalize(objectNormal);vHy=position.y;vC4=aC;vD4=aD;').replace('#include <begin_vertex>','vec3 transformed=tP;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+FH).replace('#include <clipping_planes_fragment>','if(vHy>uRv)discard;');if(dep)return;
   s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`vec3 cl=pow(vC4.rgb,vec3(2.2));float bt=floor(vD4.x*255.+.5),me=floor(bt/16.)/15.,al=mod(bt,16.)/15.,em=vD4.y*10.2,sp=floor(floor(vD4.w*255.+.5)/16.);
@@ -42,9 +43,10 @@ function mats(U){const hook=(m,dep)=>{m.onBeforeCompile=s=>{Object.assign(s.unif
    .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vD4.z;reflectedLight.indirectSpecular*=vD4.z;reflectedLight.directDiffuse*=mix(1.,vD4.z,.4);')
    .replace('#include <opaque_fragment>',`float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);outgoingLight+=uRm*fr*(.25+.75*smoothstep(-.2,.7,normal.y))*vD4.z*(1.-uGy);if(uRv<8.){float e=1.-smoothstep(0.,.22,uRv-vHy);outgoingLight+=uRc*e*5.;}
    #include <opaque_fragment>`)}
-  ;m.customProgramCacheKey=()=>'l3'+(dep?'d':'s');return m};
+  ;m.customProgramCacheKey=()=>'l3'+(dep?'d':'s')+(still?'t':'');return m};
  const a=hook(new T.MeshStandardMaterial({envMapIntensity:.95})),b=hook(new T.MeshStandardMaterial({envMapIntensity:.95,transparent:true,depthWrite:false,side:T.DoubleSide})),d=hook(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}),1);a.side=T.DoubleSide;return{a:[a,b],d}}
-function fig(m,n,rc){const c=new T.Color(rc||'#8ff'),U={uT:{value:Math.random()*9},uBl:{value:0},uEz:{value:m.h.ez},uLk:{value:0},uBow:{value:0},uCp:{value:0},uTw:{value:0},uAr:{value:new T.Vector4()},uRn:{value:new T.Vector4()},uRv:{value:9},uGy:{value:0},uRm:{value:new T.Color(m.h.rim).multiplyScalar(.75)},uRc:{value:c}},K=mats(U),o=new T.Mesh(m.g,K.a);o.customDepthMaterial=K.d;o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const g=new T.Group();g.add(o);
+const unis=(m,rc)=>({uT:{value:Math.random()*9},uBl:{value:0},uEz:{value:m.h.ez},uLk:{value:0},uBow:{value:0},uCp:{value:0},uTw:{value:0},uAr:{value:new T.Vector4()},uRn:{value:new T.Vector4()},uRv:{value:9},uGy:{value:0},uRm:{value:new T.Color(m.h.rim).multiplyScalar(.75)},uRc:{value:new T.Color(rc||'#8ff')}});
+function fig(m,n,rc){const U=unis(m,rc),K=mats(U),o=new T.Mesh(m.g,K.a);o.customDepthMaterial=K.d;o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const g=new T.Group();g.add(o);
  return{n,m,U,K,g,o,yaw:.0,ya:0,yv:0,bl:1+Math.random()*3,id:4+Math.random()*4,act:null,at:0,s:1,free(){K.a.forEach(x=>x.dispose());K.d.dispose();g.removeFromParent()}}}
 const ez=t=>t<0?0:t>1?1:t*t*(3-2*t),pk=(t,a,b,c,d)=>ez((t-a)/(b-a))*(1-ez((t-c)/(d-c)));
 /* الحركات: كل وحدة بتعدّل على وقفة الشخصية حسب وقتها */
@@ -145,7 +147,10 @@ async function view(pane,n,gone,x){if(typeof DecompressionStream==='undefined')t
  const loop=t=>{id=requestAnimationFrame(loop);if(D2.hidden||t-l<30)return;const dt=Math.min(.06,(t-l)/1000);l=t;if(st==null&&mo()&&!f.act)f.ya+=dt*.35;f.dt=1e15;pose(f,dt,t,mo());r.render(s,c)};if(x){f.ya=f.yw=x.yaw||0;if(x.act){f.act=x.act;f.at=.6}pose(f,.001,0,true);r.render(s,c);return()=>{f.free();m.g.dispose();e2.dispose();r.dispose();r.forceContextLoss()}}if(mo())go(f,'enter');loop(performance.now());return()=>{cancelAnimationFrame(id);f.free();m.g.dispose();e2.dispose();r.dispose();r.forceContextLoss()}}
 /* ---- نفس الشخصيات جوّا الألعاب: ركض ونط ودفشة ووقعة (دفشة والتحقيق) ---- */
 const kit={ok:()=>typeof DecompressionStream!=='undefined'&&localStorage.getItem(GQ)!=='0',
- async make(n,env,k=.55){T=await K3.load();const m=await model(n),f=fig(m,n);f.K.a.forEach(x=>{x.envMap=env;x.envMapIntensity=k});f.U.uRm.value.multiplyScalar(.55);f.o.frustumCulled=true;f.ph=Math.random()*6;f.sq=0;f.t=[0,0,0,0,0,0,0,0];f.lx=f.lz=f.tl=f.sw=f.by=0;return f},
+ async make(n,env,k){T=await K3.load();return kit.from(await model(n),env,k,n)},
+ from(m,env,k=.55,n=0){const f=fig(m,n);f.K.a.forEach(x=>{x.envMap=env;x.envMapIntensity=k});f.U.uRm.value.multiplyScalar(.55);f.o.frustumCulled=true;f.ph=Math.random()*6;f.sq=0;f.t=[0,0,0,0,0,0,0,0];f.lx=f.lz=f.tl=f.sw=f.by=0;return f},
+ still(env,k){const U=unis({h:{ez:0,rim:'#000000'}}),M=mats(U,1);M.a.forEach(x=>{x.envMap=env;x.envMapIntensity=k});M.a[0].side=T.DoubleSide;return M.a},
+ tone(r,e){patch();r.toneMapping=T.CustomToneMapping;r.toneMappingExposure=e},
  async env(r){T=await K3.load();return envT(r)},
  /* o: vx vz g st boost out cheer land talk look */
  anim(f,o,dt,t){const U=f.U,sp=Math.hypot(o.vx||0,o.vz||0),run=o.g===0||o.g===false?0:Math.min(1,sp/(o.top||7)),q=f.t,S=i=>(.82-f.m.a[i])*(f.m.av[i]?f.m.lg[i]:0),L=i=>f.m.av[i]?f.m.lg[i]:0;U.uT.value+=dt;f.bl-=dt;if(f.bl<0){const k=-f.bl/.17;U.uBl.value=k<1?Math.sin(k*PI):0;if(k>=1)f.bl=1.8+Math.random()*3.4}
