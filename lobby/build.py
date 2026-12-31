@@ -5,7 +5,7 @@ from pathlib import Path
 D=Path(__file__).resolve().parent;I=D.parent/'index.html'
 b=lambda p,t:f'data:{t};base64,'+base64.b64encode((D/'art'/p).read_bytes()).decode()
 css=(D/'lobby.css').read_text().replace('__CHA__',b('changa-arabic-800-normal.woff2','font/woff2')).replace('__CHL__',b('changa-latin-800-normal.woff2','font/woff2'))
-art={k:b(k+'.webp','image/webp') for k in('kd','jb','fl','fb','df','sn','st','pt','cold','hub')}
+art={k:b(k+'.webp','image/webp') for k in('kd','jb','fl','fb','df','sn','st','pt','an','cold','hub')}
 sk={int(p.stem):b('skins/'+p.name,'image/webp') for p in sorted((D/'art/skins').glob('*.webp'),key=lambda p:int(p.stem))}
 s=I.read_text()
 def put(n,v,o,c):
