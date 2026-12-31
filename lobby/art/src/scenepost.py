@@ -22,6 +22,7 @@ if K.get('stars'):
     for i in range(int(520*K['stars'])):
         x,y=rng.integers(0,w),int(rng.random()**1.2*hor*.95);b=rng.random()**3*.9+.12;c=np.array([1,.95,.85]) if rng.random()<.3 else np.array([.85,.92,1]);im[y,x]+=c*b
         if b>.7 and 0<x<w-1 and 0<y<h-1:im[y,x-1]+=c*.4;im[y,x+1]+=c*.4;im[y-1,x]+=c*.4;im[y+1,x]+=c*.4
+    if w>=800:im=np.maximum.reduce([im,np.roll(im,1,0),np.roll(im,1,1),np.roll(np.roll(im,1,0),1,1)])
     sky+=im*np.clip(t*2.4,0,1)
 if K.get('cloud'):
     n=fbm(4,9,6,3)*.75+fbm(9,20,4,8)*.25;m=np.clip((n-.5)*4.2,0,1)*np.clip(t[...,0]*4,0,1)*np.clip(1.25-t[...,0],0,1);sky=sky*(1-m[...,None]*.75)+H(K['cloud'])*(.72+.28*n[...,None])*m[...,None]*.75
@@ -34,4 +35,4 @@ def bl(x,r):return np.asarray(Image.fromarray((np.clip(x,0,1)*255).astype('uint8
 g=np.clip(img-.72,0,1);img=img+bl(g,7*S)*.6+bl(g,28*S)*.75;vg=1-.34*np.clip(np.hypot((X/w-.5)*1.5,(Y/h-.45)*1.2)-.35,0,1)[...,None];img=np.clip(img*vg,0,1);l=img.mean(-1,keepdims=True);img=np.clip(l+(img-l)*1.12,0,1)
 out=Image.fromarray((img*255+rng.random(img.shape)*.9).clip(0,255).astype('uint8'));out.save(O+'.webp',quality=80,method=6)
 # العمق: قريب=أبيض. نعكس المسافة ونوسّع الأجسام القريبة شوي عشان ما تنشرخ الحواف
-q=np.clip(9/np.maximum(z,9),0,1);D=Image.fromarray((q*255).astype('uint8')).resize((w//5,h//5),Image.BOX).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2));D.save(O+'-d.webp',quality=60,method=6)
+q=np.clip(9/np.maximum(z,9),0,1);D=Image.fromarray((q*255).astype('uint8')).resize((w//5,h//5),Image.BOX).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2));D.save(O+'-d.webp',quality=92,method=6)
