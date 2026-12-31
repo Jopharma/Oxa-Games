@@ -37,7 +37,7 @@ const rwPic=(r,s)=>r.t==='c'?coinP(r.v,s):r.t==='x'?xpP(s):skNo(r.id)?skFig(skNo
 /* ---- النافذة ---- */
 const sxD=document.createElement('dialog');sxD.id='sxDlg';sxD.dir='rtl';sxD.setAttribute('aria-label','الموسم والجوائز');document.body.append(sxD);
 let sxT='pass',sxSel=null;sxD.addEventListener('close',()=>{if(!sxD.open)sxD.innerHTML=''});
-const left2=()=>{const d=Math.ceil((SEAS.end-Date.now())/864e5);return d>1?`باقي ${d} يوم`:d===1?'آخر يوم':'لحد ما يبلش الموسم الجاي'};
+const left2=()=>{const d=Math.ceil((SEAS.end-Date.now())/864e5);return d>1?tx(`باقي ${d} يوم`,`${d} days left`):d===1?tx('آخر يوم','Last day'):tx('لحد ما يبلش الموسم الجاي','Until the next season')};
 const stOf=(s,k,n)=>{const q=snOf(s);if(k==='b')return sxMore(s)>(q.x||0)?'can':'no';if(k==='l')return lcOf(s).includes(n)?'got':n<=LVL(s).lv?'can':'no';return q[k].includes(n)?'got':n>snTier(q.p)?'no':k==='v'&&!isVip(s)?'vip':'can'};
 window.sxOpen=(t='pass')=>{try{$('arcSocialDialog').open&&$('arcSocialDialog').close();$('v4Competition').open&&$('v4Competition').close()}catch(e){}sxT=['pass','lv','ch','ms'].includes(t)?t:'pass';sxSel=null;if(!sxD.open)sxD.showModal();sxDraw(1);sxD.scrollTop=0};
 window.sxTab=t=>{sxT=t;sxSel=null;sxDraw(1)};
