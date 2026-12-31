@@ -12,8 +12,8 @@ s=I.read_text()
 def put(n,v,o,c):
     global s
     a,z=f'{o}LB:{n}{c}',f'{o}/LB:{n}{c}';i,j=s.index(a)+len(a),s.index(z);s=s[:i]+v+s[j:]
-J=('season','skins','lobby','arena','party','boot')
-put('css','<style id="lb-css">'+css+(D/'arena.css').read_text()+(D/'party.css').read_text()+'</style>','<!--','-->')
+J=('season','skins','lobby','arena','party','stage','boot')
+put('css','<style id="lb-css">'+css+(D/'arena.css').read_text()+(D/'party.css').read_text()+(D/'stage.css').read_text()+'</style>','<!--','-->')
 put('html',(D/'lobby.html').read_text(),'<!--','-->')
 put('art','<script>window.OXART='+json.dumps(art)+';window.OXSK='+json.dumps(sk)+'</script>','<!--','-->')
 put('js','\n'+''.join((D/f'{n}.js').read_text().rstrip()+'\n' for n in J),'/*','*/')

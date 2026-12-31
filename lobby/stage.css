@@ -1,0 +1,6 @@
+/* المسرح ثلاثي الأبعاد */
+#l3c{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s}#l3c.on{opacity:1}
+body[data-oxa-page=home].l3on #arSky,body[data-oxa-page=home].l3on #lbBg u{display:none}body:not([data-oxa-page=home]) #l3c{display:none}
+body.l3on .ar-stage .ar-pod{visibility:hidden}.ar-stage .ar-man.l3 .skf img{visibility:hidden}.ar-stage .ar-man.l3 .skf{touch-action:none;cursor:grab}.ar-stage .ar-man.l3 .skf:active{cursor:grabbing}
+.ar-stage{user-select:none;-webkit-user-select:none}.ar-stage .ar-nm,.ar-stage .ar-st,.ar-stage .ar-slot,.ar-rail{transition:opacity .2s}.l3z .ar-stage .ar-nm,.l3z .ar-stage .ar-st,.l3z .ar-stage .ar-slot,.l3z .ar-rail{opacity:0;pointer-events:none}
+#lbS .l3o{flex-wrap:wrap;cursor:default}#lbS .l3o .lng{display:flex;flex-wrap:wrap}

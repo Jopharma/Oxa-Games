@@ -10,7 +10,7 @@ const aB=(c,on,html,x='')=>`<button type="button" class="${c}" onclick="${on}" $
 /* ---- المنصة ---- */
 const arPod=(c='rgb(var(--lbg))')=>`<svg class="ar-pod" viewBox="0 0 400 122" aria-hidden="true"><path d="M0 50v20l90 50h220l90-50V50l-90 46H90Z" fill="#04111f"/><path d="M0 50L90 4h220l90 46-90 46H90Z" fill="#123d5e"/><path d="M0 50L90 4h220l90 46-6 3L308 9H92L6 53Z" fill="#fff" opacity=".22"/><path d="M4 65l87 48h218l87-48" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><path d="M42 50l66-33h184l66 33-66 33H108Z" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2.500"/></svg>`;
 /* شخص واقف: الاسم فوق راسه وحالته تحت رجليه */
-const arMan=(p,o={})=>`<div class="ar-man ${o.c||''}" ${o.id?`data-cid="${esc(o.id)}"`:''}><span class="ar-nm ${o.me?'me':''}">${o.host?'♛ ':''}${esc(p.name||'؟')}</span>${crewFigure(p.av,0)}${o.b?`<span class="ar-st ${o.k||''}">${o.b}</span>`:''}</div>`;
+const arMan=(p,o={})=>`<div class="ar-man ${o.c||''}" ${o.id?`data-cid="${esc(o.id)}" data-sk="${skIx(p.av)}"`:''}><span class="ar-nm ${o.me?'me':''}">${o.host?'♛ ':''}${esc(p.name||'؟')}</span>${crewFigure(p.av,0)}${o.b?`<span class="ar-st ${o.k||''}">${o.b}</span>`:''}</div>`;
 /* ---- الشلّة: مين معزوم قبل ما تبدأ ---- */
 let crewFriends=[];
 function crewList(){if(!document.body.classList.contains('inroom'))lbHome();if(arnD.open&&arnD.dataset.k==='inv')ptSheet()}
@@ -202,6 +202,7 @@ window.oxaTry=async n=>{
  if(!closet.open)closet.showModal();
  const pane=closet.querySelector('.oxa-rotate'),msg=closet.querySelector('.hint');
  try{
+  const kill=await L3.view(pane,n,()=>disposed).catch(e=>null);if(kill){if(disposed)return kill();const o=previewDispose;previewDispose=()=>{o();kill()};msg.textContent=tx('اسحب لتدويره، واكبس عليه','Drag to rotate, tap it');return}if(disposed)return;
   const T=await K3.load();if(disposed)return;
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,50);
   const hero=DFG.hero(0,dfAv(AV),'',n);scene.add(hero.g);

@@ -667,8 +667,11 @@ FN=[robo,chef,captain,detect,shemagh,ninja,pirate,astro,cyber,cactus,knight,geni
 import os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'skin2.py'),encoding='utf8').read());FN+=FN2
 k=int(name)
+X3=out.endswith('.oxm')
+if X3:exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'skin3d.py'),encoding='utf8').read())
 if k<16:base(k)
 else:FN[k-16]()
+if X3:export(spp,out);sys.exit()
 em=bpy.data.objects.new('root',None);C.objects.link(em)
 for o in list(C.objects):
     if o is not em and o.parent is None:o.parent=em
